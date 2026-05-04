@@ -1,0 +1,6 @@
+{
+  "appId": "com.stellasoardev.bubbleshooterquest",
+  "appName": "Bubble Pop Quest",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

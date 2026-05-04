@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#ebdcff",
+                    "outline": "#896f82",
+                    "on-tertiary-container": "#f3fffe",
+                    "secondary-fixed": "#75ff68",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f7edff",
+                    "surface": "#fef7ff",
+                    "secondary-container": "#69fd5d",
+                    "error": "#ba1a1a",
+                    "tertiary": "#006767",
+                    "on-surface": "#270058",
+                    "on-background": "#270058",
+                    "background": "#fef7ff",
+                    "on-secondary-fixed": "#002201",
+                    "tertiary-container": "#008282",
+                    "surface-tint": "#ab00a1",
+                    "surface-container-low": "#f9f0ff",
+                    "on-primary-fixed": "#390035",
+                    "inverse-surface": "#3f137d",
+                    "surface-dim": "#e4d2ff",
+                    "primary-container": "#d100c5",
+                    "tertiary-fixed-dim": "#00dddd",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#f0e3ff",
+                    "primary-fixed-dim": "#ffaced",
+                    "surface-bright": "#fef7ff",
+                    "primary-fixed": "#ffd7f2",
+                    "on-primary-container": "#fffbff",
+                    "secondary-fixed-dim": "#4ce346",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#006e0a",
+                    "tertiary-fixed": "#00fbfb",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#004f4f",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#f5eaff",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#ddbed2",
+                    "on-primary-fixed-variant": "#83007b",
+                    "on-secondary-fixed-variant": "#005306",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#a7009d",
+                    "on-secondary-container": "#00730b",
+                    "on-surface-variant": "#564051",
+                    "surface-variant": "#ebdcff",
+                    "on-tertiary-fixed": "#002020",
+                    "inverse-primary": "#ffaced"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "touch-target-min": "48px",
+                    "button-height": "64px",
+                    "element-gap": "16px",
+                    "container-padding": "24px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "label-bold": ["Plus Jakarta Sans"],
+                    "display-xl": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .inner-glow-white {
+            box-shadow: inset 0 4px 8px rgba(255, 255, 255, 0.6);
+        }
+        .glass-candy-gradient {
+            background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 100%);
+        }
+        .floating-path {
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+        }
+        .curved-dashed-line {
+            background-image: repeating-linear-gradient(90deg, #d100c5, #d100c5 10px, transparent 10px, transparent 20px);
+            height: 4px;
+            width: 100%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface select-none overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center bg-fuchsia-500 dark:bg-fuchsia-900 text-white dark:text-fuchsia-100 rounded-b-[32px] border-b-4 border-fuchsia-700 dark:border-fuchsia-950 shadow-[0_4px_0_rgba(0,0,0,0.2)] inner-glow-white">
+<button class="hover:scale-110 transition-transform active:scale-90 duration-100 p-2">
+<span class="material-symbols-outlined text-2xl">settings</span>
+</button>
+<h1 class="text-2xl font-black text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.2)] font-['Plus_Jakarta_Sans'] uppercase tracking-tighter">BUBBLE POP!</h1>
+<div class="flex items-center gap-2 bg-black/20 rounded-full px-4 py-1 border border-white/30">
+<span class="material-symbols-outlined text-yellow-300" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+<span class="font-black text-white">1000</span>
+</div>
+</header>
+<!-- Map Canvas -->
+<main class="min-h-screen pt-32 pb-40 px-6 bg-[radial-gradient(circle_at_top,_#fef7ff_0%,_#ebdcff_100%)]">
+<!-- Region 1: Candy Land -->
+<section class="relative mb-24">
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 z-10">
+<div class="bg-white px-6 py-2 rounded-full border-4 border-fuchsia-500 shadow-[0_4px_0_#d100c5] flex items-center gap-2">
+<span class="material-symbols-outlined text-fuchsia-500" style="font-variation-settings: 'FILL' 1;">icecream</span>
+<span class="font-headline-md text-headline-md text-primary uppercase italic">Candy Land</span>
+</div>
+</div>
+<div class="relative max-w-md mx-auto h-[600px] flex flex-col justify-between items-center">
+<!-- Visual Path Lines (Simplified representation) -->
+<svg class="absolute inset-0 w-full h-full -z-10" preserveaspectratio="none" viewbox="0 0 100 600">
+<path d="M 50 50 Q 80 150 50 250 T 50 450 T 50 550" fill="none" stroke="#ffd7f2" stroke-dasharray="1 20" stroke-linecap="round" stroke-width="12"></path>
+</svg>
+<!-- Level Node 5 (Locked) -->
+<div class="relative self-center group opacity-50">
+<div class="w-20 h-20 rounded-full bg-surface-dim border-4 border-outline-variant shadow-[0_6px_0_#896f82] flex items-center justify-center relative">
+<span class="material-symbols-outlined text-outline text-3xl">lock</span>
+</div>
+</div>
+<!-- Level Node 4 (Current) -->
+<div class="relative self-end mr-8 group">
+<div class="absolute -inset-4 bg-primary-fixed/50 rounded-full blur-xl animate-pulse"></div>
+<div class="w-24 h-24 rounded-full bg-primary-container border-4 border-fuchsia-800 shadow-[0_8px_0_#83007b] flex items-center justify-center relative inner-glow-white hover:scale-110 active:scale-95 transition-all cursor-pointer">
+<div class="absolute -top-8 bg-yellow-400 text-on-surface font-black px-3 py-1 rounded-lg border-2 border-on-surface shadow-[0_4px_0_rgba(0,0,0,0.2)] text-xs uppercase">Play!</div>
+<span class="text-4xl font-black text-white drop-shadow-md">4</span>
+<!-- Stars -->
+<div class="absolute -bottom-4 flex gap-1">
+<span class="material-symbols-outlined text-outline-variant text-xl">star</span>
+<span class="material-symbols-outlined text-outline-variant text-xl">star</span>
+<span class="material-symbols-outlined text-outline-variant text-xl">star</span>
+</div>
+</div>
+</div>
+<!-- Level Node 3 (Completed) -->
+<div class="relative self-start ml-8 group">
+<div class="w-20 h-20 rounded-full bg-secondary-container border-4 border-secondary shadow-[0_6px_0_#005306] flex items-center justify-center relative inner-glow-white hover:scale-110 active:scale-95 transition-all cursor-pointer">
+<span class="text-3xl font-black text-white drop-shadow-md">3</span>
+<!-- Stars -->
+<div class="absolute -bottom-4 flex gap-1">
+<span class="material-symbols-outlined text-yellow-300 text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-300 text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-300 text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<!-- Level Node 2 (Completed) -->
+<div class="relative self-center group">
+<div class="w-20 h-20 rounded-full bg-secondary-container border-4 border-secondary shadow-[0_6px_0_#005306] flex items-center justify-center relative inner-glow-white hover:scale-110 active:scale-95 transition-all cursor-pointer">
+<span class="text-3xl font-black text-white drop-shadow-md">2</span>
+<!-- Stars -->
+<div class="absolute -bottom-4 flex gap-1">
+<span class="material-symbols-outlined text-yellow-300 text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-300 text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-slate-300 text-xl" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+</div>
+</div>
+<!-- Level Node 1 (Completed) -->
+<div class="relative self-end mr-12 group">
+<div class="w-20 h-20 rounded-full bg-secondary-container border-4 border-secondary shadow-[0_6px_0_#005306] flex items-center justify-center relative inner-glow-white hover:scale-110 active:scale-95 transition-all cursor-pointer">
+<span class="text-3xl font-black text-white drop-shadow-md">1</span>
+<!-- Stars -->
+<div class="absolute -bottom-4 flex gap-1">
+<span class="material-symbols-outlined text-yellow-300 text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-300 text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-yellow-300 text-xl" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Island Card for Candy Land Decor -->
+<div class="max-w-md mx-auto mb-32 bg-white/40 backdrop-blur-sm rounded-[40px] p-6 border-4 border-fuchsia-100 shadow-xl">
+<img class="w-full h-48 object-cover rounded-[32px] border-4 border-white shadow-lg" data-alt="A whimsical digital illustration of a candy-themed floating island with giant colorful gumdrops, spiraling lollipop trees, and chocolate rivers. The lighting is cheerful and bright, featuring a pastel pink and purple sky that matches a playful bubble shooter mobile game aesthetic. The environment is highly detailed with smooth, rounded textures that feel tactile and toy-like." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu3WPR1xtR9J1ddhDieaaM9-tgmzws0rUpRmwNcImtnVA7AhJiFdqm2DGRLSXTaYuET4RCoqu4tg086EBj56Ssg1QddVNHWQ7YapxB_AMv8pGKyAvYSxLmLJaZQrTsJaRbyksxHP1qxtFm1QFhT23TcZGpB0vUVGxlm9NvhGAMqPrV1ixjCJQvxj5ThCGJbc89pI-u3f9-TK6vm3_ZAef0dwv4Jhb-T0K06DdI-0WoNFoSz1bMjyuVikCZ6xWSfO9hU07xpr2bcAQ"/>
+<div class="mt-4 text-center">
+<p class="font-headline-md text-primary">Discover the Sugar Rush!</p>
+<p class="text-on-surface-variant font-body-md mt-2">Pop bubbles through 50 delicious levels of candy-coated puzzles.</p>
+</div>
+</div>
+<!-- Region 2: Cloud City (Transition) -->
+<section class="relative">
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 z-10">
+<div class="bg-white px-6 py-2 rounded-full border-4 border-tertiary-fixed-dim shadow-[0_4px_0_#008282] flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">cloud</span>
+<span class="font-headline-md text-headline-md text-tertiary uppercase italic">Cloud City</span>
+</div>
+</div>
+<div class="relative max-w-md mx-auto h-[400px] flex flex-col justify-around items-center">
+<div class="w-full h-full opacity-30 pointer-events-none absolute inset-0 flex flex-wrap justify-around">
+<span class="material-symbols-outlined text-tertiary-fixed text-6xl">cloud</span>
+<span class="material-symbols-outlined text-tertiary-fixed text-9xl">cloud</span>
+<span class="material-symbols-outlined text-tertiary-fixed text-5xl">cloud</span>
+</div>
+<div class="text-center bg-white/80 backdrop-blur px-8 py-10 rounded-[40px] border-4 border-dashed border-tertiary-fixed-dim shadow-xl">
+<span class="material-symbols-outlined text-tertiary text-6xl mb-4">lock</span>
+<h3 class="font-headline-md text-tertiary">Reach Level 20</h3>
+<p class="text-on-surface-variant font-body-md">Keep popping to unlock the heights of Cloud City!</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-4 pb-6 h-24 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-t-[40px] border-t-4 border-fuchsia-100 dark:border-fuchsia-900 shadow-[0_-8px_20px_rgba(255,16,240,0.15)]">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-fuchsia-400 transition-transform active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-['Plus_Jakarta_Sans'] font-bold text-[12px]">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-fuchsia-500 text-white rounded-full p-3 shadow-[0_4px_0_rgba(0,0,0,0.2)] -translate-y-4 hover:scale-110 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-['Plus_Jakarta_Sans'] font-bold text-[12px]">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-fuchsia-400 transition-transform active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Plus_Jakarta_Sans'] font-bold text-[12px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-fuchsia-400 transition-transform active:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-['Plus_Jakarta_Sans'] font-bold text-[12px]">Rank</span>
+</a>
+</nav>
+<!-- Floating Action Button (Event/Special) -->
+<button class="fixed bottom-28 right-6 w-16 h-16 bg-yellow-400 border-4 border-yellow-600 rounded-2xl shadow-[0_6px_0_#ca8a04] flex items-center justify-center text-white hover:scale-110 active:scale-95 transition-all z-40 inner-glow-white">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</button>
+</body></html>

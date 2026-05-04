@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#00fbfb",
+                        "secondary-fixed-dim": "#4ce346",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#004f4f",
+                        "on-tertiary-container": "#f3fffe",
+                        "tertiary-container": "#008282",
+                        "primary-container": "#d100c5",
+                        "on-secondary-container": "#00730b",
+                        "surface-bright": "#fef7ff",
+                        "on-secondary-fixed": "#002201",
+                        "surface-tint": "#ab00a1",
+                        "surface-container": "#f5eaff",
+                        "on-surface-variant": "#564051",
+                        "primary-fixed": "#ffd7f2",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#3f137d",
+                        "inverse-on-surface": "#f7edff",
+                        "tertiary": "#006767",
+                        "surface": "#fef7ff",
+                        "on-surface": "#270058",
+                        "background": "#fef7ff",
+                        "on-tertiary-fixed": "#002020",
+                        "on-primary-fixed-variant": "#83007b",
+                        "on-secondary-fixed-variant": "#005306",
+                        "primary": "#a7009d",
+                        "on-primary-fixed": "#390035",
+                        "on-background": "#270058",
+                        "surface-container-high": "#f0e3ff",
+                        "surface-container-low": "#f9f0ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#75ff68",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#ebdcff",
+                        "secondary": "#006e0a",
+                        "inverse-primary": "#ffaced",
+                        "tertiary-fixed-dim": "#00dddd",
+                        "on-primary-container": "#fffbff",
+                        "surface-container-highest": "#ebdcff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#e4d2ff",
+                        "secondary-container": "#69fd5d",
+                        "primary-fixed-dim": "#ffaced",
+                        "outline-variant": "#ddbed2",
+                        "outline": "#896f82",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "element-gap": "16px",
+                        "container-padding": "24px",
+                        "touch-target-min": "48px",
+                        "unit": "8px",
+                        "button-height": "64px"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glossy-bubble {
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%);
+            box-shadow: inset 0 4px 12px rgba(255, 255, 255, 0.6), inset 0 -4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .text-shadow-chunky {
+            text-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+        }
+        .festive-burst {
+            background: radial-gradient(circle, rgba(255, 16, 240, 0.15) 0%, rgba(245, 234, 255, 0) 70%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background min-h-screen flex flex-col items-center justify-center p-container-padding overflow-hidden">
+<!-- Festive Background Effect -->
+<div class="fixed inset-0 festive-burst pointer-events-none z-0">
+<div class="absolute inset-0 opacity-40" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBDPNmyRCC4oJzjBrMaHd5o_DQW_XwKojRTfWhypggJRgfTSecYRULPLvrW8P8pzyDC_N5OW-9IED9HTo5wb9Oycf-FSPOf7z7jp62NzPqxZNGSyU3tB02iAAGGVB5l5KDnWJI0Zy0s6MWwQso-gObnH-0z25Ymfl9EMorgFB3KgtVkzC3Uhfqx82DQNmjnbiEjRFKrokCekzzGONr38v_QpfvMLfgPxlEUd1Mrd74nu88PZdCGIw05OcigyVF61dmvjTaZd4_XkGo');"></div>
+</div>
+<!-- Main Prize Canvas -->
+<main class="relative z-10 w-full max-w-md flex flex-col items-center">
+<!-- Header Text -->
+<div class="text-center mb-12">
+<h1 class="font-display-xl text-display-xl text-primary drop-shadow-[0_4px_0_rgba(0,0,0,0.1)] uppercase tracking-tighter">
+                Super Pop!
+            </h1>
+<p class="font-headline-md text-headline-md text-on-surface-variant -mt-2">
+                REWARDS UNLOCKED
+            </p>
+</div>
+<!-- The Chest & Bursting Rewards -->
+<div class="relative w-full aspect-square flex items-center justify-center mb-16">
+<!-- Central Popped Chest -->
+<div class="relative z-20 group">
+<img class="w-64 h-64 object-contain drop-shadow-[0_20px_40px_rgba(167,0,157,0.3)]" data-alt="A highly detailed 3D cartoon treasure chest that has just burst open, with the lid flying back and golden light radiating from inside. The chest is a vibrant purple with thick gold trimmings and glowing pink hinges, styled in a polished skeuomorphic game art aesthetic. Soft white highlights and deep purple shadows give it a tactile, squishy volume against a light lavender background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEFRH6ripAKTP0eU4HTFlnmuzkHJUrzcPDSfJEYD62yRMH_KYqay9VmWxe8FlAmMfVfVSt2bAX3mHDQ54c-O91x5hF4MA0hH0ZsaVBrnhP2oRTGVwAcFhJkIMYmP_Fn1ustE2uvONxcnkGafJ3tBq1ytN9_PoqFFAbA7qe5FJ5EnUmbtPWhbXiSt0_N09bZ893TcMhrF9U5T3ydKqSYspiNsaF5I4U-FQSNC5RhY3gbtgnHrEUKrLiiPbDsAUuGK_p3m9fvYZhoQE"/>
+<!-- Radiant Glow behind chest -->
+<div class="absolute inset-0 -z-10 bg-primary/20 blur-[80px] rounded-full scale-150 animate-pulse"></div>
+</div>
+<!-- Floating Reward 1: 500 Gold Coins -->
+<div class="absolute -top-4 -left-4 z-30 flex flex-col items-center transform -rotate-12 transition-transform hover:scale-110">
+<div class="w-24 h-24 rounded-full bg-secondary-container border-4 border-white glossy-bubble flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-4xl text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+</div>
+<div class="mt-2 bg-white px-4 py-1 rounded-full border-2 border-primary-container shadow-[0_4px_0_0_#d100c5]">
+<span class="font-label-bold text-label-bold text-primary">500 GOLD</span>
+</div>
+</div>
+<!-- Floating Reward 2: Rainbow Bubble -->
+<div class="absolute -top-16 right-0 z-30 flex flex-col items-center transform rotate-6 transition-transform hover:scale-110">
+<div class="w-28 h-28 rounded-full bg-gradient-to-tr from-tertiary-fixed to-secondary-fixed border-4 border-white glossy-bubble flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-5xl text-white" style="font-variation-settings: 'FILL' 1;">blur_circular</span>
+</div>
+<div class="mt-2 bg-white px-4 py-1 rounded-full border-2 border-primary-container shadow-[0_4px_0_0_#d100c5]">
+<span class="font-label-bold text-label-bold text-primary">RAINBOW POP</span>
+</div>
+</div>
+<!-- Floating Reward 3: Fireball Booster -->
+<div class="absolute bottom-4 -right-8 z-30 flex flex-col items-center transform -rotate-6 transition-transform hover:scale-110">
+<div class="w-24 h-24 rounded-full bg-error-container border-4 border-white glossy-bubble flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-4xl text-error" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div class="mt-2 bg-white px-4 py-1 rounded-full border-2 border-primary-container shadow-[0_4px_0_0_#d100c5]">
+<span class="font-label-bold text-label-bold text-primary">FIREBALL</span>
+</div>
+</div>
+<!-- Sparkles/Floating Particles -->
+<div class="absolute top-1/4 left-1/4 w-4 h-4 bg-tertiary-fixed rounded-full blur-sm opacity-60"></div>
+<div class="absolute bottom-1/4 right-1/3 w-6 h-6 bg-primary-fixed rounded-full blur-sm opacity-60"></div>
+<span class="material-symbols-outlined absolute top-0 right-1/4 text-secondary text-2xl">auto_awesome</span>
+<span class="material-symbols-outlined absolute bottom-1/3 left-0 text-primary text-3xl">flare</span>
+</div>
+<!-- Call to Action -->
+<div class="w-full px-6 flex flex-col items-center gap-6">
+<button class="w-full h-button-height bg-gradient-to-b from-[#FF10F0] to-[#a7009d] rounded-full flex items-center justify-center relative group active:scale-95 transition-all duration-150 border-b-8 border-[#83007b] shadow-[0_12px_24px_rgba(167,0,157,0.4)]">
+<!-- Inner Glow for depth -->
+<div class="absolute inset-0 border-4 border-white/30 rounded-full pointer-events-none"></div>
+<!-- Glossy Overlay -->
+<div class="absolute top-0 left-0 right-0 h-1/2 bg-white/20 rounded-t-full pointer-events-none"></div>
+<span class="font-display-xl text-headline-lg text-white text-shadow-chunky uppercase tracking-wider">
+                    COLLECT ALL
+                </span>
+</button>
+<button class="font-label-bold text-label-bold text-outline uppercase tracking-widest hover:text-primary transition-colors">
+                SHARE WITH FRIENDS
+            </button>
+</div>
+</main>
+<!-- Visual Polish: Bubble Gradients in Corners -->
+<div class="fixed -bottom-24 -left-24 w-64 h-64 bg-primary-container/10 rounded-full blur-[60px] -z-10"></div>
+<div class="fixed -top-24 -right-24 w-80 h-80 bg-tertiary-fixed/10 rounded-full blur-[80px] -z-10"></div>
+</body></html>

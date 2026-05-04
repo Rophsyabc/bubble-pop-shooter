@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#005306",
+                    "inverse-surface": "#3f137d",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#006767",
+                    "tertiary-fixed": "#00fbfb",
+                    "primary-container": "#d100c5",
+                    "on-tertiary-fixed-variant": "#004f4f",
+                    "surface-bright": "#fef7ff",
+                    "on-surface-variant": "#564051",
+                    "surface-variant": "#ebdcff",
+                    "inverse-primary": "#ffaced",
+                    "surface-container-highest": "#ebdcff",
+                    "surface": "#fef7ff",
+                    "on-primary-container": "#fffbff",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#69fd5d",
+                    "primary-fixed": "#ffd7f2",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#f0e3ff",
+                    "on-secondary-fixed": "#002201",
+                    "on-secondary-container": "#00730b",
+                    "surface-container": "#f5eaff",
+                    "inverse-on-surface": "#f7edff",
+                    "surface-tint": "#ab00a1",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#00dddd",
+                    "surface-container-low": "#f9f0ff",
+                    "on-background": "#270058",
+                    "primary": "#a7009d",
+                    "secondary-fixed-dim": "#4ce346",
+                    "on-primary-fixed-variant": "#83007b",
+                    "on-primary-fixed": "#390035",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#e4d2ff",
+                    "primary-fixed-dim": "#ffaced",
+                    "on-tertiary-container": "#f3fffe",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#ddbed2",
+                    "outline": "#896f82",
+                    "secondary-fixed": "#75ff68",
+                    "background": "#fef7ff",
+                    "on-surface": "#270058",
+                    "on-tertiary-fixed": "#002020",
+                    "tertiary-container": "#008282",
+                    "secondary": "#006e0a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "touch-target-min": "48px",
+                    "container-padding": "24px",
+                    "button-height": "64px",
+                    "unit": "8px",
+                    "element-gap": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-bold": ["Plus Jakarta Sans"],
+                    "display-xl": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+        }
+        .glossy-overlay {
+            background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0.05) 100%);
+        }
+        .inner-glow {
+            box-shadow: inset 0 4px 12px rgba(255, 255, 255, 0.6);
+        }
+        .bubble-pulse {
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(167, 0, 157, 0.4)); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 25px rgba(167, 0, 157, 0.8)); transform: scale(1.05); }
+        }
+        .path-dash {
+            stroke-dasharray: 8 8;
+            stroke-linecap: round;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background overflow-hidden select-none">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl docked full-width top-0 rounded-b-[32px] border-b-4 border-pink-100 dark:border-slate-800 shadow-[0_8px_0_0_rgba(255,16,240,0.1)]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden shadow-lg">
+<img class="w-full h-auto" data-alt="A vibrant 3D character avatar for a casual game, featuring a friendly, expressive face with large eyes and a colorful headset. The lighting is soft and warm, typical of a high-end mobile game profile. The style is polished and toy-like, set against a blurred background of candy-colored bubbles and sparkles." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQcBrsxn06rHMtFVcoYt_1-thsl1gh2zMYUOBbG8Lx6JtAXOQ3SOVYez53grO58Lx2ojhOwIjmHRjxEkoHtvr5scCooLEKwzmW9MgCmMgBhrfawjMWm-ea9P1xtAsaLz5Lsl3pQHFs_bzgDrFNanMyHxqcyjxkFuWYDSE5e0P8rUPx3yx_gZBaaeXKmvvCvaQCuZQAsMx9MK4R6D7aGgFb7cGbdvVRLneqmd0e6AU360c8PGjbyF09h2-npQJri4yScWNRji6m2ug"/>
+</div>
+<span class="font-plus-jakarta-sans font-black tracking-tight text-lg text-pink-600">Global Rank #124</span>
+</div>
+<div class="text-pink-600 dark:text-pink-400 font-black text-xl italic">Bubble Pop!</div>
+<button class="material-symbols-outlined text-slate-400 hover:scale-105 active:scale-95 transition-transform duration-150">settings</button>
+</header>
+<!-- Main Canvas: World Map -->
+<main class="relative h-screen w-full overflow-hidden flex flex-col items-center justify-center pt-20 pb-32">
+<!-- Background Map Image -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-40 mix-blend-multiply" data-alt="A highly stylized, whimsical world map for a casual mobile game. The continents are rendered in soft, pastel gradients of mint, lavender, and sky blue, floating on a dreamy, sparkling dark purple ocean. The aesthetic is clean, toy-like, and vibrant, featuring glowing ley lines and tiny, floating 3D bubble clusters across the landscape." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFJcm1HW23NQjkoK3YIWO2Guzab7RXN9yhviF_v-MUqW9TI0I-VAV18414WM5WWVqP_Tr6uTtNZVHaCA98PdhWKHyJFFt5VJqKhEUhjeXx5U8_jjcd6xhn1Zou3TkRHK3IxFLIuq_iukWA1eBLTf3eMCbKBVzRjNFttnTiXaAjpVNbb2fw2ZqU0umcmzX2_XPDE2jPU8_SJaBeg746B-g60__UpjHcFnWohqdCrAdGJ3_nUymL2WkAw5RI1pDtWYyY2XkMMoRbEKE"/>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-white/10 to-background"></div>
+</div>
+<!-- News Ticker -->
+<div class="absolute top-24 z-10 w-full flex justify-center px-6">
+<div class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full border-4 border-white shadow-lg flex items-center gap-3 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-yellow-300" style="font-variation-settings: 'FILL' 1;">campaign</span>
+<span class="font-label-bold whitespace-nowrap">Over 500,000 players competing now!</span>
+</div>
+</div>
+<!-- Tournament Nodes & Paths (SVG Overlay for dotted lines) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-10" preserveaspectratio="xMidYMid slice" viewbox="0 0 400 800">
+<path class="path-dash opacity-30" d="M100,250 Q150,300 280,350" fill="none" stroke="#D100C5" stroke-width="4"></path>
+<path class="path-dash opacity-30" d="M280,350 Q300,450 120,550" fill="none" stroke="#D100C5" stroke-width="4"></path>
+<path class="path-dash opacity-30" d="M120,550 Q180,620 300,700" fill="none" stroke="#D100C5" stroke-width="4"></path>
+</svg>
+<!-- Interactive Map Content -->
+<div class="relative z-20 w-full h-full">
+<!-- Node: Tokyo Tech (Completed) -->
+<div class="absolute top-[25%] left-[20%] flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-gradient-to-br from-green-300 to-green-600 border-4 border-white shadow-xl flex items-center justify-center inner-glow glossy-overlay active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<div class="mt-2 bg-white/90 px-3 py-1 rounded-lg border-2 border-green-200 shadow-sm">
+<span class="font-label-bold text-green-700 text-xs">Tokyo Tech</span>
+</div>
+</div>
+<!-- Node: Amazon Jungle (Active) -->
+<div class="absolute top-[40%] right-[15%] flex flex-col items-center">
+<div class="bubble-pulse w-24 h-24 rounded-full bg-gradient-to-br from-pink-400 to-pink-700 border-8 border-white shadow-2xl flex flex-col items-center justify-center inner-glow glossy-overlay cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-white text-4xl" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+<span class="text-white font-black text-sm mt-1">1,000</span>
+</div>
+<div class="mt-4 bg-primary-container text-white px-4 py-1 rounded-full border-2 border-white shadow-md">
+<span class="font-label-bold text-sm">Amazon Jungle</span>
+</div>
+</div>
+<!-- Node: Sahara Sands (Upcoming) -->
+<div class="absolute bottom-[35%] left-[15%] flex flex-col items-center">
+<div class="w-20 h-20 rounded-full bg-gradient-to-br from-yellow-400 to-orange-600 border-4 border-white shadow-xl flex flex-col items-center justify-center inner-glow glossy-overlay active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-white text-3xl">schedule</span>
+</div>
+<div class="mt-2 flex flex-col items-center gap-1">
+<div class="bg-white/90 px-3 py-1 rounded-lg border-2 border-orange-200 shadow-sm">
+<span class="font-label-bold text-orange-700 text-xs">Sahara Sands</span>
+</div>
+<div class="bg-secondary text-white px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider">
+                        Starts in 4h
+                    </div>
+</div>
+</div>
+<!-- Node: Arctic Chill (Locked) -->
+<div class="absolute bottom-[20%] right-[20%] flex flex-col items-center opacity-60">
+<div class="w-16 h-16 rounded-full bg-slate-200 border-4 border-white shadow-md flex items-center justify-center inner-glow grayscale glossy-overlay">
+<span class="material-symbols-outlined text-slate-500 text-3xl">lock</span>
+</div>
+<div class="mt-2 bg-white/90 px-3 py-1 rounded-lg border-2 border-slate-200">
+<span class="font-label-bold text-slate-500 text-xs">Arctic Chill</span>
+</div>
+</div>
+</div>
+<!-- Floating Action Button Area -->
+<div class="fixed bottom-32 z-40 w-full px-12">
+<button class="w-full bg-gradient-to-r from-primary to-primary-container h-16 rounded-2xl border-b-8 border-pink-800 flex items-center justify-center gap-4 text-white font-display-xl text-lg inner-glow active:translate-y-2 active:border-b-2 transition-all hover:scale-[1.02]">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="uppercase tracking-widest font-black">Join Global Battle</span>
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-4 bg-white/95 dark:bg-slate-950/95 backdrop-blur-lg rounded-t-[40px] border-t-4 border-pink-50 dark:border-slate-800 shadow-[0_-12px_24px_rgba(0,0,0,0.05)]">
+<button class="flex flex-col items-center justify-center bg-pink-500 text-white rounded-3xl px-6 py-2 -translate-y-4 shadow-[0_6px_0_0_#be185d] ring-4 ring-white dark:ring-slate-900 active:scale-90 transition-transform cubic-bezier(0.34,1.56,0.64,1)">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="font-plus-jakarta-sans text-[10px] font-black uppercase tracking-widest mt-1">Map</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-600 px-4 py-2 hover:text-pink-400 transition-colors active:scale-90">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-plus-jakarta-sans text-[10px] font-black uppercase tracking-widest mt-1">Battle</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-600 px-4 py-2 hover:text-pink-400 transition-colors active:scale-90">
+<span class="material-symbols-outlined">home</span>
+<span class="font-plus-jakarta-sans text-[10px] font-black uppercase tracking-widest mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-600 px-4 py-2 hover:text-pink-400 transition-colors active:scale-90">
+<span class="material-symbols-outlined">group</span>
+<span class="font-plus-jakarta-sans text-[10px] font-black uppercase tracking-widest mt-1">Social</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-600 px-4 py-2 hover:text-pink-400 transition-colors active:scale-90">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-plus-jakarta-sans text-[10px] font-black uppercase tracking-widest mt-1">Shop</span>
+</button>
+</nav>
+</body></html>

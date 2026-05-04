@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#3f137d",
+                        "background": "#fef7ff",
+                        "outline-variant": "#ddbed2",
+                        "inverse-on-surface": "#f7edff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#a7009d",
+                        "on-secondary-fixed": "#002201",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#69fd5d",
+                        "on-primary-fixed-variant": "#83007b",
+                        "secondary-fixed": "#75ff68",
+                        "surface-container-highest": "#ebdcff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#00fbfb",
+                        "on-background": "#270058",
+                        "primary-fixed-dim": "#ffaced",
+                        "on-primary-fixed": "#390035",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#ebdcff",
+                        "on-surface": "#270058",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#e4d2ff",
+                        "on-secondary-container": "#00730b",
+                        "surface-container": "#f5eaff",
+                        "on-secondary-fixed-variant": "#005306",
+                        "secondary-fixed-dim": "#4ce346",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#ab00a1",
+                        "surface-bright": "#fef7ff",
+                        "surface": "#fef7ff",
+                        "on-tertiary-fixed-variant": "#004f4f",
+                        "on-tertiary-fixed": "#002020",
+                        "primary-fixed": "#ffd7f2",
+                        "on-tertiary-container": "#f3fffe",
+                        "on-surface-variant": "#564051",
+                        "tertiary": "#006767",
+                        "secondary": "#006e0a",
+                        "on-primary-container": "#fffbff",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f9f0ff",
+                        "surface-container-high": "#f0e3ff",
+                        "primary-container": "#d100c5",
+                        "tertiary-container": "#008282",
+                        "outline": "#896f82",
+                        "inverse-primary": "#ffaced",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#00dddd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "element-gap": "16px",
+                        "unit": "8px",
+                        "touch-target-min": "48px",
+                        "button-height": "64px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-bold": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                        "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .candy-shadow {
+            box-shadow: 0 8px 0 0 rgba(0,0,0,0.1), inset 0 4px 0 0 rgba(255,255,255,0.4);
+        }
+        .candy-button-active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 0 rgba(0,0,0,0.1), inset 0 2px 0 0 rgba(255,255,255,0.2);
+        }
+        .glossy-overlay {
+            background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 50%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background min-h-screen pb-40">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-[#FF10F0] dark:bg-pink-700 rounded-b-[40px] border-b-8 border-pink-800/20 shadow-[0_8px_20px_rgba(255,16,240,0.4)]">
+<button class="text-white hover:scale-105 transition-transform active:scale-90">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-['Plus_Jakarta_Sans'] font-black uppercase tracking-widest text-white text-xl">LEADERBOARD</h1>
+<button class="text-white hover:scale-105 transition-transform active:scale-90">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</header>
+<main class="pt-28 px-6 space-y-8 max-w-2xl mx-auto">
+<!-- Segmented Control -->
+<div class="bg-surface-container-high p-2 rounded-full flex gap-2 candy-shadow border-b-4 border-outline-variant/30">
+<button class="flex-1 py-3 rounded-full font-label-bold text-label-bold bg-[#FF10F0] text-white shadow-lg glossy-overlay transition-all">
+                GLOBAL
+            </button>
+<button class="flex-1 py-3 rounded-full font-label-bold text-label-bold text-on-surface-variant hover:bg-surface-variant transition-all">
+                FRIENDS
+            </button>
+</div>
+<!-- Podium / Top 3 -->
+<div class="flex items-end justify-center gap-4 pt-4 mb-12">
+<!-- Rank 2 -->
+<div class="flex flex-col items-center gap-2">
+<div class="relative">
+<div class="w-20 h-20 rounded-full border-4 border-[#C0C0C0] overflow-hidden shadow-lg candy-shadow">
+<img class="w-full h-full object-cover" data-alt="A portrait of a cheerful gamer with a silver glowing outline, set against a vibrant purple studio background. The lighting is soft and high-key, emphasizing a friendly and competitive casual gaming vibe. The image uses a glossy, high-contrast aesthetic consistent with a candy-themed mobile game." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb0IocRtL_NN03KqQmiTJvHZzP6z7KRM9QYQx50mETHQT_iZj_X-Oye3PxHfcKyA_ZFzkTHAdj752CftmOODJZrz2bw7uRMRkzEhRHgEFl9CHrqSGnNXEh7g_spUOS4iNaUdvHPjB51zpSoNk2c6CGIoLyPvHOYaRcHayr63LhQdP_Lwtk4wbzf3udPqXewZt_MwQeTGA5Mlz1FVRPiKq4WRe4YsDN_8qI_Z32k7C4ZNQEzzIdavZ1a4VgjytwZwGWgIcrbjXjz3M"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-[#C0C0C0] w-8 h-8 rounded-full flex items-center justify-center text-white font-black text-sm border-2 border-white shadow-md">2</div>
+</div>
+<span class="font-label-bold text-on-surface">Alex B.</span>
+<span class="font-black text-[#FF10F0]">89.2k</span>
+</div>
+<!-- Rank 1 -->
+<div class="flex flex-col items-center gap-3 transform -translate-y-6">
+<div class="relative">
+<span class="material-symbols-outlined text-yellow-400 text-4xl absolute -top-8 left-1/2 -translate-x-1/2" data-icon="workspace_premium" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<div class="w-24 h-24 rounded-full border-4 border-yellow-400 overflow-hidden shadow-[0_0_20px_rgba(250,204,21,0.5)] candy-shadow">
+<img class="w-full h-full object-cover" data-alt="A smiling woman with a golden crown overlay, photographed in a high-gloss digital style. The background is a burst of sunbeams and magenta bubbles, creating a triumphant and joyful atmosphere. The colors are saturated and vibrant, perfectly matching a tactile, playful user interface design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx9TTVzKm7yLDzPquBulubo2WgZJwyiSfXbLm_XaedvLnbzuEsLwXDAi4PLF7YcE1Psp36mKfvl8jtiKvDM0QK6L6LlNmisMhUJYQLUp5GiA-E1CTu3vW2j2akZzY_I9sL5zS6XXHqi1gZkDj9cq11E8OEB1-88RrN6KS0xl64lhSblg4QH9OwXITAYf4DBVX_ldXvFp4yTVc-Q7Ud-ODT0ZMV2gyl4oJOpsHPqGmSdKeixEV1mKT0iadLYNmzlJrwAZ1cmNlXDrI"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-yellow-400 w-10 h-10 rounded-full flex items-center justify-center text-white font-black text-lg border-2 border-white shadow-md">1</div>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface">Sarah J.</span>
+<span class="font-black text-2xl text-[#FF10F0] drop-shadow-sm">124.5k</span>
+</div>
+<!-- Rank 3 -->
+<div class="flex flex-col items-center gap-2">
+<div class="relative">
+<div class="w-20 h-20 rounded-full border-4 border-[#CD7F32] overflow-hidden shadow-lg candy-shadow">
+<img class="w-full h-full object-cover" data-alt="A young man with a bronze tinted aura, set against a playful background of floating geometric shapes. The art style is clean and modern with a tactile, squishy feel. High-contrast lighting highlights the subject, creating a professional yet fun profile avatar for a leaderboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEdjBREaxwGijHAw86yMf7Qp5QRvoyKfWCLWZ8y--9X1FP2fq044UUU8i-QSs52QVoAYkWEoXGQNHi7uOGNeWFdG5z7A0H0h1r0dJ05RhvcRpBIZ_8HotFhM_qSASba7Zv6w48A6Bj8AxyzK0ZjuZ_5sEsLeYy2XMYE9J_MZGOPypnz3d0K3BbDNrAeKYx88b7J2DtpSkMsGUQCDG8nGv1_bUoWzLlni7zyh7rIzLne6FPJy5Q95wRHQe7TexbbUemo7ii3m7UpvI"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-[#CD7F32] w-8 h-8 rounded-full flex items-center justify-center text-white font-black text-sm border-2 border-white shadow-md">3</div>
+</div>
+<span class="font-label-bold text-on-surface">Mike R.</span>
+<span class="font-black text-[#FF10F0]">76.8k</span>
+</div>
+</div>
+<!-- List of Rankings -->
+<div class="space-y-4">
+<!-- Rank 4-10 -->
+<div class="bg-white rounded-xl p-4 flex items-center gap-4 candy-shadow border-b-4 border-pink-100 hover:scale-[1.02] transition-transform">
+<span class="font-black text-xl text-outline w-8">4</span>
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-surface-container">
+<img class="w-full h-full object-cover" data-alt="A cheerful man's profile photo with a soft purple bokeh background, emphasizing a friendly competition atmosphere. The image is bright and colorful, following a high-key lighting scheme suitable for a premium gaming UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABPiy-xyeg--8AS9a_UCT7BWsjs7dcmPg6wX2fE-0aIqu3sRnDvNYUfGxuAq8XEL7ho2qC7rXTUZiXv8qnsK02-yPVlOhtNxg8toTUTvTYoSUwRvhaNG_vwll_g966QVFCPgkc5trKJyoGtbr9UowMoVKH57LOcSWqYMrjo06gh8G94IQTN86awm3Nr9uidmjC_qIOxMHH45wCk4ug6v3gM12G-bnmDt2T-6aoWy7CFg-4z3buhuBUJNOFsDlxq0TnPdu9oEhe3k0"/>
+</div>
+<div class="flex-1">
+<p class="font-label-bold text-on-surface">Chris P.</p>
+<p class="text-xs text-on-surface-variant font-bold">LEVEL 42</p>
+</div>
+<p class="font-black text-lg text-primary">65,200</p>
+</div>
+<div class="bg-white rounded-xl p-4 flex items-center gap-4 candy-shadow border-b-4 border-pink-100 hover:scale-[1.02] transition-transform">
+<span class="font-black text-xl text-outline w-8">5</span>
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-surface-container">
+<img class="w-full h-full object-cover" data-alt="A portrait of a woman with a bright, energetic expression, set against a playful gradient background of pinks and blues. The image has a clean, glossy finish that complements a candy-themed interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTpqxvtRBiz1dI32q_HuxVMQ_bVyC6GjMJ_Obl1Y4kAu3bFpagCitgPC9yHDR8WqRsOIzsY5dgjfeBDPGaQf4oCkWPxUXpgAQaJD8D5Ul7kfP_oHcj0fuzju_BB8dPIGJMCohx7SpkXCiamtJb7zI-Sa2Cxs3Fm3OCnG1RR1TchjcC6CBkCENtoe0lFLJkdRtF2R_w9vf2gKagz6nUXfQSY6y6ovlQPb8AeCqJvhQxC0il5bBAQZ7eNTSorQMXr2ctqCDOWxuTi6s"/>
+</div>
+<div class="flex-1">
+<p class="font-label-bold text-on-surface">Emma W.</p>
+<p class="text-xs text-on-surface-variant font-bold">LEVEL 39</p>
+</div>
+<p class="font-black text-lg text-primary">62,850</p>
+</div>
+<div class="bg-white rounded-xl p-4 flex items-center gap-4 candy-shadow border-b-4 border-pink-100 hover:scale-[1.02] transition-transform">
+<span class="font-black text-xl text-outline w-8">6</span>
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-surface-container">
+<img class="w-full h-full object-cover" data-alt="A close-up profile of a male gamer with a modern, clean-cut look. The lighting is vibrant and high-contrast, with a subtle magenta glow reflecting the app's primary brand color." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFagnux8o8yx8l2vRbYr2Shyj0GL8cii7UArHZLLURdKDcnzghFuDJe6tNeX8zYitSrJzRr56Ao4WJJmhpWtJmIVuZ6iPIyKDkFmMWFSECcNEV6zSiMeAGACftc8IPkK4_jG3FeMIbDFRiouypYBlwsiw51bdfHcj7Eqh_oYbyzKqR7_7LBy6bqwvvx06ZDj_tGGIeCfnql5uIl1x8Q9BLFym9FVK9zNmiBoyPBG1wsmczNVrLc8cUOubk3dUYLu_albyM3LZczuA"/>
+</div>
+<div class="flex-1">
+<p class="font-label-bold text-on-surface">Daniel K.</p>
+<p class="text-xs text-on-surface-variant font-bold">LEVEL 38</p>
+</div>
+<p class="font-black text-lg text-primary">59,100</p>
+</div>
+<div class="bg-white rounded-xl p-4 flex items-center gap-4 candy-shadow border-b-4 border-pink-100 hover:scale-[1.02] transition-transform opacity-80">
+<span class="font-black text-xl text-outline w-8">7</span>
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-outline" data-icon="person">person</span>
+</div>
+<div class="flex-1">
+<p class="font-label-bold text-on-surface">User_920</p>
+<p class="text-xs text-on-surface-variant font-bold">LEVEL 35</p>
+</div>
+<p class="font-black text-lg text-primary">54,300</p>
+</div>
+</div>
+</main>
+<!-- Sticky User Rank -->
+<div class="fixed bottom-24 left-0 w-full px-6 z-40">
+<div class="max-w-2xl mx-auto bg-primary-container p-4 rounded-full flex items-center gap-4 shadow-[0_12px_30px_rgba(167,0,157,0.4)] border-b-8 border-primary/40 glossy-overlay">
+<span class="font-black text-2xl text-white ml-2">#42</span>
+<div class="w-12 h-12 rounded-full border-2 border-white overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A vibrant avatar of the current player, showing a friendly male character in high-gloss, 3D animated style. The background is a soft electric purple glow, making the player stand out prominently within the leaderboard interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtlriU-eTZmSRS1nnLrePgGPkxDu1CNtmiRZGQGwCXg5kIrL4YaMPgcXpwKBiXsbCSlI_IZIt0HnzQ_7DSHO4UxirCvMEBFJGm59Yxz64RXxtfoCY7zRehYyt_j_PtN2rFWv66ZFBB7OHo-JUsdMv8McyqrqGMe8LYSgM5-ou92TudD4rLpJn_vqq5v0JVmblJ0wlsgLXVtF03N3GoQMA-oJxYGbHxRpMsYNJnLUVqYum2GvA5Mv65toulIc1Si9uxJP6omEvZxds"/>
+</div>
+<div class="flex-1">
+<p class="font-headline-md text-white text-lg">YOU</p>
+<p class="text-xs text-pink-100 font-bold uppercase tracking-wider">Keep popping!</p>
+</div>
+<div class="text-right mr-4">
+<p class="font-black text-xl text-white">12,450</p>
+</div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-4 pb-6 pt-2 h-24 bg-white dark:bg-slate-900 rounded-t-[40px] border-t-4 border-pink-100 dark:border-slate-800 shadow-[0_-10px_40px_rgba(0,0,0,0.1)]">
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-[#FF10F0] active:scale-95 transition-transform duration-75">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Plus_Jakarta_Sans'] font-extrabold text-[12px] uppercase">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-[#FF10F0] active:scale-95 transition-transform duration-75">
+<span class="material-symbols-outlined" data-icon="apps">apps</span>
+<span class="font-['Plus_Jakarta_Sans'] font-extrabold text-[12px] uppercase">Levels</span>
+</button>
+<!-- ACTIVE TAB: Rank -->
+<button class="flex flex-col items-center justify-center bg-[#FF10F0] text-white rounded-full p-3 mb-4 scale-110 shadow-[0_4px_0_0_#D40DB8] transition-all">
+<span class="material-symbols-outlined" data-icon="leaderboard" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+<span class="font-['Plus_Jakarta_Sans'] font-extrabold text-[12px] uppercase">Rank</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-[#FF10F0] active:scale-95 transition-transform duration-75">
+<span class="material-symbols-outlined" data-icon="local_mall">local_mall</span>
+<span class="font-['Plus_Jakarta_Sans'] font-extrabold text-[12px] uppercase">Shop</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-[#FF10F0] active:scale-95 transition-transform duration-75">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Plus_Jakarta_Sans'] font-extrabold text-[12px] uppercase">Profile</span>
+</button>
+</nav>
+</body></html>

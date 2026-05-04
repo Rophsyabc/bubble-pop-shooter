@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bubble Pop! - Clans</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "background": "#fef7ff",
+                        "tertiary-fixed": "#00fbfb",
+                        "on-tertiary-fixed-variant": "#004f4f",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#002201",
+                        "tertiary-container": "#008282",
+                        "surface-container-high": "#f0e3ff",
+                        "outline": "#896f82",
+                        "secondary": "#006e0a",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#3f137d",
+                        "surface-variant": "#ebdcff",
+                        "primary-fixed": "#ffd7f2",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#e4d2ff",
+                        "on-primary-fixed-variant": "#83007b",
+                        "secondary-fixed": "#75ff68",
+                        "on-secondary-fixed-variant": "#005306",
+                        "on-primary-fixed": "#390035",
+                        "primary-fixed-dim": "#ffaced",
+                        "surface-bright": "#fef7ff",
+                        "tertiary": "#006767",
+                        "surface": "#fef7ff",
+                        "on-error-container": "#93000a",
+                        "on-background": "#270058",
+                        "inverse-on-surface": "#f7edff",
+                        "primary-container": "#d100c5",
+                        "on-surface-variant": "#564051",
+                        "on-tertiary-container": "#f3fffe",
+                        "surface-tint": "#ab00a1",
+                        "secondary-container": "#69fd5d",
+                        "surface-container-low": "#f9f0ff",
+                        "tertiary-fixed-dim": "#00dddd",
+                        "primary": "#a7009d",
+                        "inverse-primary": "#ffaced",
+                        "surface-container": "#f5eaff",
+                        "on-surface": "#270058",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#ebdcff",
+                        "outline-variant": "#ddbed2",
+                        "on-secondary-container": "#00730b",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#4ce346",
+                        "on-tertiary-fixed": "#002020",
+                        "on-primary-container": "#fffbff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "button-height": "64px",
+                        "touch-target-min": "48px",
+                        "container-padding": "24px",
+                        "element-gap": "16px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-bold": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                        "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-candy {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%);
+            box-shadow: inset 0 4px 4px rgba(255, 255, 255, 0.6);
+        }
+        .bubble-fill {
+            background-image: radial-gradient(circle at 30% 30%, white 0%, transparent 20%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b-4 border-fuchsia-200/50 shadow-[0_4px_0_0_rgba(255,16,240,0.1)]">
+<div class="hover:scale-110 active:scale-90 transition-all duration-150 cursor-pointer text-fuchsia-600 dark:text-fuchsia-400">
+<span class="material-symbols-outlined text-3xl">arrow_back</span>
+</div>
+<h1 class="font-['Plus_Jakarta_Sans'] font-black uppercase tracking-wider text-lg text-fuchsia-600 dark:text-fuchsia-400 drop-shadow-[0_2px_0_rgba(0,0,0,0.1)]">Clans</h1>
+<div class="hover:scale-110 active:scale-90 transition-all duration-150 cursor-pointer text-fuchsia-600 dark:text-fuchsia-400">
+<span class="material-symbols-outlined text-3xl">search</span>
+</div>
+</header>
+<main class="pt-24 px-container-padding max-w-2xl mx-auto">
+<!-- Tab Switcher -->
+<div class="flex p-2 bg-surface-container-high rounded-full mb-element-gap shadow-[inset_0_2px_8px_rgba(0,0,0,0.05)]">
+<button class="flex-1 py-3 px-6 rounded-full font-headline-md text-headline-md bg-primary-container text-white shadow-[0_4px_0_0_#83007b] transform active:scale-95 transition-all">
+                Clans
+            </button>
+<button class="flex-1 py-3 px-6 rounded-full font-headline-md text-headline-md text-on-surface-variant hover:bg-white/50 transition-colors">
+                Friends
+            </button>
+</div>
+<!-- Search Bar -->
+<div class="relative mb-8 group">
+<input class="w-full h-16 pl-14 pr-6 bg-white border-4 border-surface-container-high rounded-xl text-body-lg font-body-lg focus:outline-none focus:border-primary-container transition-all shadow-[0_4px_0_0_rgba(0,0,0,0.05)]" placeholder="Search for a clan..." type="text"/>
+<span class="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-on-surface-variant text-2xl group-focus-within:text-primary-container transition-colors">search</span>
+</div>
+<!-- Featured Section -->
+<section class="mb-10">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md text-on-background">Suggested Clans</h2>
+<span class="text-primary font-label-bold text-label-bold">View All</span>
+</div>
+<!-- Bento-ish Grid for Clans -->
+<div class="grid gap-element-gap">
+<!-- Clan Card 1 -->
+<div class="bg-white p-6 rounded-xl border-4 border-fuchsia-100 shadow-[0_6px_0_0_rgba(245,234,255,1)] flex items-center gap-4 relative overflow-hidden group">
+<div class="w-16 h-16 rounded-lg bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-white relative">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">stars</span>
+<div class="absolute inset-0 bubble-fill opacity-30"></div>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md leading-tight">Bubble Blasters</h3>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">group</span>
+<span class="font-label-bold text-label-bold">48/50 members</span>
+</div>
+<div class="mt-2 inline-flex items-center gap-1 bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-tighter">
+                            Competitive
+                        </div>
+</div>
+<button class="bg-primary-container text-white px-6 py-3 rounded-full font-headline-md text-sm shadow-[0_4px_0_0_#83007b] glass-candy active:translate-y-1 active:shadow-none transition-all">
+                        Join
+                    </button>
+</div>
+<!-- Clan Card 2 -->
+<div class="bg-white p-6 rounded-xl border-4 border-fuchsia-100 shadow-[0_6px_0_0_rgba(245,234,255,1)] flex items-center gap-4 relative overflow-hidden group">
+<div class="w-16 h-16 rounded-lg bg-gradient-to-br from-tertiary to-tertiary-container flex items-center justify-center text-white relative">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+<div class="absolute inset-0 bubble-fill opacity-30"></div>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md leading-tight">Popping Pro's</h3>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">group</span>
+<span class="font-label-bold text-label-bold">12/50 members</span>
+</div>
+<div class="mt-2 inline-flex items-center gap-1 bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-tighter">
+                            Experts
+                        </div>
+</div>
+<button class="bg-primary-container text-white px-6 py-3 rounded-full font-headline-md text-sm shadow-[0_4px_0_0_#83007b] glass-candy active:translate-y-1 active:shadow-none transition-all">
+                        Join
+                    </button>
+</div>
+<!-- Clan Card 3 -->
+<div class="bg-white p-6 rounded-xl border-4 border-fuchsia-100 shadow-[0_6px_0_0_rgba(245,234,255,1)] flex items-center gap-4 relative overflow-hidden group">
+<div class="w-16 h-16 rounded-lg bg-gradient-to-br from-secondary to-secondary-container flex items-center justify-center text-white relative">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">coffee</span>
+<div class="absolute inset-0 bubble-fill opacity-30"></div>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md leading-tight">Chill Bubblers</h3>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">group</span>
+<span class="font-label-bold text-label-bold">25/50 members</span>
+</div>
+<div class="mt-2 inline-flex items-center gap-1 bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-tighter">
+                            Casual
+                        </div>
+</div>
+<button class="bg-primary-container text-white px-6 py-3 rounded-full font-headline-md text-sm shadow-[0_4px_0_0_#83007b] glass-candy active:translate-y-1 active:shadow-none transition-all">
+                        Join
+                    </button>
+</div>
+</div>
+</section>
+<!-- Promotional Create Clan Card -->
+<div class="relative mt-12 p-8 rounded-xl bg-gradient-to-r from-primary-container to-primary text-white overflow-hidden shadow-[0_12px_24px_rgba(167,0,157,0.3)]">
+<div class="relative z-10">
+<h2 class="font-display-xl text-headline-lg mb-2">Be a Leader!</h2>
+<p class="font-body-lg text-white/90 mb-6 max-w-[240px]">Create your own clan and pop bubbles with friends to win big prizes!</p>
+<button class="h-button-height px-8 bg-white text-primary font-headline-md rounded-full shadow-[0_6px_0_0_#ffd7f2] hover:scale-105 active:scale-95 active:shadow-none transition-all flex items-center gap-2">
+<span class="material-symbols-outlined">add_circle</span>
+                    Create Clan
+                </button>
+</div>
+<!-- Decorative Graphics -->
+<div class="absolute -right-12 -bottom-12 w-48 h-48 bg-white/20 rounded-full blur-3xl"></div>
+<div class="absolute top-4 right-4 animate-bounce">
+<span class="material-symbols-outlined text-6xl opacity-30">bubble_chart</span>
+</div>
+</div>
+<!-- Featured Clan Hero Image -->
+<div class="mt-12 rounded-xl overflow-hidden border-4 border-white shadow-xl aspect-video relative">
+<img class="w-full h-full object-cover" data-alt="A vibrant digital illustration of several colorful, translucent bubbles floating in a magical pink and violet cosmic space. The lighting is high-key with brilliant highlights on the bubble surfaces, creating a glossy and tactile feel. The atmosphere is joyful and whimsical, perfectly capturing the exuberant spirit of the Bubble Pop game branding with a high-contrast and saturated color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsQjuz3Hmfs01dIF_B9SXClZJZ-OQRkcquSNcBiwvIu5RVI5Pct4bLbI9Vfd2cPiCCv3nbLFTm1djHEAIlgYWRMXTGV5r8Sukuq8lfgxOm9eLLByApI29LMeHVwuXB2nM8E7JgQmqDj-wUURQvMTwoVkHCjCpJS0mDudL8nYlpl-CVgC_QsOoj2Acqso32taGImmAfgm1e5CGQFjkyP31payo54npsgSAO5W6Wo2YgnOYod0oeQba9QzSAALKNRq54pqOFHEMHfp0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+<div class="text-white">
+<p class="font-label-bold uppercase tracking-widest text-xs text-secondary-fixed mb-1">Weekly Event</p>
+<h3 class="font-headline-md text-headline-md">Clan Wars: Bubble Rush</h3>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-4 pb-6 pt-2 h-24 bg-white/95 dark:bg-slate-900/95 rounded-t-[32px] border-t-4 border-fuchsia-100 dark:border-slate-800 shadow-[0_-8px_20px_rgba(0,0,0,0.05)]">
+<!-- Play Tab -->
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-fuchsia-400 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-3xl group-active:scale-90 transition-transform">sports_esports</span>
+<span class="font-['Plus_Jakarta_Sans'] font-extrabold text-[10px] tracking-tight">Play</span>
+</div>
+<!-- Clans Tab (Active) -->
+<div class="flex flex-col items-center justify-center bg-fuchsia-500 text-white rounded-full px-5 py-2 shadow-[0_4px_0_0_#d946ef] -translate-y-2 cursor-pointer transition-all active:scale-95">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-['Plus_Jakarta_Sans'] font-extrabold text-[10px] tracking-tight">Clans</span>
+</div>
+<!-- Shop Tab -->
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-fuchsia-400 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-3xl group-active:scale-90 transition-transform">local_mall</span>
+<span class="font-['Plus_Jakarta_Sans'] font-extrabold text-[10px] tracking-tight">Shop</span>
+</div>
+<!-- Events Tab -->
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-fuchsia-400 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-3xl group-active:scale-90 transition-transform">auto_awesome</span>
+<span class="font-['Plus_Jakarta_Sans'] font-extrabold text-[10px] tracking-tight">Events</span>
+</div>
+<!-- Profile Tab -->
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-fuchsia-400 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-3xl group-active:scale-90 transition-transform">person</span>
+<span class="font-['Plus_Jakarta_Sans'] font-extrabold text-[10px] tracking-tight">Profile</span>
+</div>
+</nav>
+</body></html>

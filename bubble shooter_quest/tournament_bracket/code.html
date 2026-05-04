@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#270058",
+                    "primary-fixed-dim": "#ffaced",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#fef7ff",
+                    "outline-variant": "#ddbed2",
+                    "secondary-container": "#69fd5d",
+                    "tertiary-container": "#008282",
+                    "outline": "#896f82",
+                    "surface-variant": "#ebdcff",
+                    "on-secondary-container": "#00730b",
+                    "surface-container-highest": "#ebdcff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#005306",
+                    "surface-container-high": "#f0e3ff",
+                    "on-primary-container": "#fffbff",
+                    "surface-container": "#f5eaff",
+                    "secondary-fixed-dim": "#4ce346",
+                    "on-surface": "#270058",
+                    "on-primary-fixed": "#390035",
+                    "surface-tint": "#ab00a1",
+                    "tertiary-fixed-dim": "#00dddd",
+                    "surface": "#fef7ff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#002020",
+                    "surface-dim": "#e4d2ff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#ffd7f2",
+                    "surface-container-low": "#f9f0ff",
+                    "primary": "#a7009d",
+                    "secondary-fixed": "#75ff68",
+                    "primary-container": "#d100c5",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#f3fffe",
+                    "inverse-primary": "#ffaced",
+                    "inverse-on-surface": "#f7edff",
+                    "secondary": "#006e0a",
+                    "tertiary": "#006767",
+                    "on-primary-fixed-variant": "#83007b",
+                    "background": "#fef7ff",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#3f137d",
+                    "on-tertiary-fixed-variant": "#004f4f",
+                    "on-surface-variant": "#564051",
+                    "on-secondary-fixed": "#002201",
+                    "tertiary-fixed": "#00fbfb",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding": "24px",
+                    "touch-target-min": "48px",
+                    "unit": "8px",
+                    "element-gap": "16px",
+                    "button-height": "64px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "display-xl": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "label-bold": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .glass-candy-primary {
+            background: linear-gradient(180deg, #ff61e6 0%, #a7009d 100%);
+            box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.4), 0 8px 0 #83007b, 0 12px 20px rgba(167, 0, 157, 0.3);
+        }
+        .glass-candy-secondary {
+            background: linear-gradient(180deg, #75ff68 0%, #006e0a 100%);
+            box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.4), 0 8px 0 #005306, 0 12px 20px rgba(0, 110, 10, 0.2);
+        }
+        .bubble-node {
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8), 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        .active-path {
+            filter: drop-shadow(0 0 8px #d100c5);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-20 bg-white/95 dark:bg-slate-900/95 border-b-4 border-pink-100 dark:border-pink-900/30 shadow-[0_8px_0_0_rgba(255,16,240,0.15)] rounded-b-[32px]">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform text-pink-500">
+<span class="material-symbols-outlined text-3xl">arrow_back</span>
+</button>
+<h1 class="text-pink-600 dark:text-pink-400 font-plus-jakarta-sans font-extrabold tracking-tight text-2xl uppercase italic">TOURNAMENT</h1>
+</div>
+<div class="w-12 h-12 rounded-full border-2 border-primary overflow-hidden shadow-sm">
+<img alt="Player Profile Avatar" class="w-full h-full object-cover" data-alt="A stylized, colorful 3D avatar of a friendly character with bright pink hair and a joyful expression, designed in a high-gloss, toy-like aesthetic consistent with a casual puzzle game. The character is set against a soft purple studio background with bright, high-key lighting that emphasizes its smooth, rounded surfaces and vibrant digital textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT70OSpqetq26Hm15cacSc-WDj8Dzklx34bJsPDRkOzXebikUVzYiT0lXx3pRM785NlfubuaqDV1KxxxUzmzuWOU-JCDLQ8Ik2wN4ArOhUGXAhvIHdFt_l83Jie3zzdVsU26wVB8BhP0e2h-uoM1vE2ZyWph3xOlLRLkdrHPEKoDIXAvUzsTBMYZ6DHlDnAnTofFnNLPQt1TJW1lNznUo2Hnrgro2-DGVyqh2AM493QZ3EYacKiM_5VpcajavYAF37zyuVUPnnKB4"/>
+</div>
+</header>
+<main class="pt-28 px-container-padding flex flex-col gap-element-gap items-center w-full max-w-4xl mx-auto">
+<!-- Tournament Prizes Section -->
+<section class="w-full bg-surface-container rounded-lg p-6 flex flex-col gap-4 border-2 border-white shadow-lg">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-md text-primary">Tournament Prizes</h2>
+<span class="bg-primary text-white px-4 py-1 rounded-full text-label-bold">Ends in 2h 45m</span>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-white rounded-lg p-3 flex flex-col items-center gap-2 border-b-4 border-slate-100">
+<span class="material-symbols-outlined text-4xl text-yellow-500" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+<span class="font-label-bold text-on-surface">5,000</span>
+</div>
+<div class="bg-white rounded-lg p-3 flex flex-col items-center gap-2 border-b-4 border-slate-100">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">auto_fix_high</span>
+<span class="font-label-bold text-on-surface">3x Boost</span>
+</div>
+<div class="bg-white rounded-lg p-3 flex flex-col items-center gap-2 border-b-4 border-slate-100">
+<span class="material-symbols-outlined text-4xl text-blue-400" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-bold text-on-surface">Pro Tag</span>
+</div>
+</div>
+</section>
+<!-- Bracket Container -->
+<div class="w-full overflow-x-auto py-8 scrollbar-hide">
+<div class="flex justify-between min-w-[800px] relative items-center gap-4">
+<!-- Quarter Finals -->
+<div class="flex flex-col gap-12 flex-1">
+<div class="flex flex-col gap-4">
+<!-- Match 1 -->
+<div class="flex flex-col gap-2 p-3 bg-white rounded-lg bubble-node border border-pink-100 relative">
+<div class="flex items-center gap-3 opacity-60">
+<img class="w-8 h-8 rounded-full bg-slate-200" data-alt="A collection of playful, round 3D cartoon avatars representing diverse game players, each with unique hair styles and bright accessories, rendered in a soft, matte plastic style with cheerful expressions." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbvVW7P_AlJZrZHQpUNwc_K5WWD22WtHsTfO4AuCVs64GW4TodI-zpGAyh0vAijPkP2unoeSzFFrrEnDgXXEQ71a-Ty9vZ9ho6FIxEVVrvR217VCyGy90AwTpl4KIe8PQSDc4oH0H1kFBotDPgNDH6HAJbewhuhgp6YsMkMPrT0PKDGgEr9SkJJNh2bNUM10n0qlrdj0vYpkJyLIz0caOquDJ803ZzQlndBeSszLFu6UDSz3ggm8af1VpJH6aEvMxQc5_dhqjl6vc"/>
+<span class="font-label-bold">Alex_99</span>
+</div>
+<div class="h-[2px] bg-slate-100"></div>
+<div class="flex items-center gap-3 active-path">
+<img class="w-8 h-8 rounded-full bg-primary-fixed ring-2 ring-primary" data-alt="A stylized 3D avatar of a friendly character with bright pink hair and a joyful expression, wearing a shiny metallic headband." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfC4RR2woUZwAzp8QEYXnSSzUMNEzx5Iq8Hr4DMSv9djGGH7EPEO7a9j5GsrSibm8dPARpKN9_86VUWE8ab0orTADfDw88s0h3ru2jsqhLyvb1xu9MUynzhn2zBj1p1x-nemAJ9hY69XxPkX2suRaReRpsPZYS6ICQN6g3_CDqIjARx3s2WMNivkx43iAJd1WtAACNTcohbE--OJsxCNm5x_3PWEWuT5k7x5C42b5GsTnehgIiZzFu_RQ4kGOTqYB2posiZmIvM68"/>
+<span class="font-label-bold text-primary">YOU</span>
+<span class="ml-auto material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Match 2 -->
+<div class="flex flex-col gap-2 p-3 bg-white rounded-lg bubble-node border border-pink-100 opacity-80">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full bg-slate-200" data-alt="A friendly character avatar with large round glasses and a blue beanie, rendered in a skeuomorphic 3D style with soft shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfgzbaC3vhFyVgttAWUe-NLiSvc-NGIa0hLUTHueqLdfP0Bq1f9qbV71QdhTi2AfKtF0tOX6nKofxyrRzSlKvli4R5Cf0D93FxHUIds4LOO3VwtSoFJhm3TGwELpXeM4yVmEAqOaPnyn48CRDDiLHBC6wtM6jj5YP0Op15sIrC9GwyxdHRI95TcpGXni3jegtBGVEO9WbKdu_TZGCkWaXg6ZWO-MJhdqYtgwe7VeSEt09PZqttXfQ1U2SvdedaSyHXBcDGSeuTVMo"/>
+<span class="font-label-bold">BubbleWizard</span>
+<span class="ml-auto material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="h-[2px] bg-slate-100"></div>
+<div class="flex items-center gap-3 opacity-60">
+<img class="w-8 h-8 rounded-full bg-slate-200" data-alt="A playful 3D cat character avatar with vibrant orange fur and a small crown, rendered in a high-gloss toy aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzVk8lyK2_Cgg8X4ZwoAPGMXHGmO1Se37SSnmOUaIK9XVJ6Wr9CiDeZENMuYlem6fbGVHVCUPNNqr09Zh__Jh0SfGy6lYWQ8JqInAHdRLOJCCM_kz4D6HSvveYo1hlI758vOucbfjZ8OOA19jvnSyqH1Qtxjmh5xcUmhlS6GMHyW2pMCSjjylh8gbUdyqEpxTQOgVTY6yNdG6warOSzrMpq0ceRtz4z_nnVxKV4Hvvpz6aoM2XGRlfNbz5IiWKAD87O-7ZVwN1xwA"/>
+<span class="font-label-bold">PopStarX</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Match 3 -->
+<div class="flex flex-col gap-2 p-3 bg-white rounded-lg bubble-node border border-pink-100 opacity-80">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full bg-slate-200" data-alt="A 3D character avatar of a happy robot with colorful buttons and glowing blue eyes, styled for a fun mobile game." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtW7mWvIyqZbLvu4yRDjZSha_0vPwaaKivFqsLII8GaX2Ui0WYchGMW57f-GyqyUbjxasXIffdWQRIMfwPo3zu9QD4ELPxDtRx48bkoHMZd4xjSbsH8NsRKarh9_9u3zmXQttj9pkT8UyvArNekzjwe99VmLwsi9eb3wtij8_tGxzSxrC5pt9wSLLiLIF2P-ug9NKJPno_kNuLj8mouPfWIaBhJKmx_TxgrvBafA7Zw5NA4owONtqtMSg5lkRqmYl8kCzyk5YKOVY"/>
+<span class="font-label-bold">BottyPop</span>
+</div>
+<div class="h-[2px] bg-slate-100"></div>
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full bg-slate-200" data-alt="A stylized 3D avatar of a skater character with a neon green cap and futuristic headphones, set against a bright studio light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmgliMK5zIeV5RVpG3IN--5FIsCZvrodCOr0m5kfBhFfcCCKvqtK0To2ToLI1TfetYenPOEu9mW1WXLE2Y9HsHsCYy_or0AZNHwnoxvSGCtMATlbpWBgYo7h2Fk1q-W1WVNGm2YY0Wb8Bd8p-NX9BBDjpKV869O_Ih7YrJBm9RAzfWLRKPtNu4hHNK6D8tbCKSSbqFo-NaWThP7L4mquIWcjy9-UgqpcXGWLgl92x1PgyXxRPoV1F8ZkTNrxFY2KnbYjocTSr6K1c"/>
+<span class="font-label-bold">SkaterG</span>
+<span class="ml-auto material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Match 4 -->
+<div class="flex flex-col gap-2 p-3 bg-white rounded-lg bubble-node border border-pink-100 opacity-80">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full bg-slate-200" data-alt="A 3D character avatar of a young explorer with a khaki hat and a bright yellow scarf, rendered with a squishy, tactile finish." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-E48T_wIIDNx4LCbQkShm8GYKEmlbcK15GXRzbUvX4egiHpsZNUIij_s9SgYwLSlgVS5GTmINGDmpcSOu-WVWLO3snqqZm9gMjJqZhXIdnzIodJw97adH4s1iCyOIl6sI3F_HUZW5nDwZSqp5qjGC7kbZEbOicQcLfAlXXhIGXANWw8cKGCvhnappWdbF_oGdoGtCb2ahqUpDsDUGOOiL_YHC4iyXECSDA9qMkp5v2eKIkURf6HXNov06iQ5MyB0q0eLIVE_aW4I"/>
+<span class="font-label-bold">WildDuo</span>
+<span class="ml-auto material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="h-[2px] bg-slate-100"></div>
+<div class="flex items-center gap-3 opacity-60">
+<img class="w-8 h-8 rounded-full bg-slate-200" data-alt="A colorful 3D avatar of a character with galaxy-patterned hair and silver goggles, designed in a high-contrast arcade style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2sEH_cIOT0cGbSMoE7gtx5FDyViN5yfkl5Z3XTQO2vv__hMkyf3EOSdjU2PpaPy-43TRbFZiJ8czHUTGw5rQ4DPVh5Gkuw7V8FizalY_ezHm5k856PUIgx6WH9_90vcn88BmdJJqnpGZq3W3JITx1fYOZVEwAcQ2E5giH9LfSnjB_o8iozYLH1a6PAeiY0D8a1lLgPlbEyyuK_QnVh2g4l_m_melew-lGgooQ_uCXJbsDDyqfWjO15Hhc7CHwVvrg35l_CRKNxRk"/>
+<span class="font-label-bold">Cosmos</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Connectors QF to SF -->
+<div class="absolute left-[30%] top-0 bottom-0 w-8 flex flex-col justify-around py-20 pointer-events-none">
+<div class="h-32 border-r-4 border-t-4 border-b-4 border-primary-fixed-dim rounded-r-xl"></div>
+<div class="h-32 border-r-4 border-t-4 border-b-4 border-slate-200 rounded-r-xl"></div>
+</div>
+<!-- Semi Finals -->
+<div class="flex flex-col gap-32 flex-1 pl-12">
+<!-- Match 5 (Active) -->
+<div class="flex flex-col gap-2 p-4 bg-primary-container/10 rounded-lg bubble-node border-4 border-primary-container relative scale-110 shadow-2xl">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary-container text-white text-[10px] px-3 py-1 rounded-full font-black uppercase tracking-widest shadow-md">Next Match</div>
+<div class="flex items-center gap-3 active-path">
+<img class="w-10 h-10 rounded-full bg-primary-fixed ring-4 ring-primary-container" data-alt="Close up 3D render of the player's avatar character, glowing with a soft pink aura and smiling, symbolizing a winning streak." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZxw628l5q0J9P7o_sQG7wSj8XOQWqxpb3FhNZLFrIL1py6lZ0fpj1eIMmYd86S5Hky85D266i4v3Fr3T0zQ8EWA15pgtMHWRgBfcf5EUaz3WTvCqDaXmOX2-OUzp_6RPQ7bpeKDGX0YxiDdWWaBg5AmtfsLiYdNC3-k40D8Wzk9ehwpa0NEH6Ht3fNvq8YeomeRExuMZdpfHbsj2EznHVdaCYCOYBVcvplkLtthwf5Liy0-NLHKoqWa79gkiFjaO-qNQJA0n8LwY"/>
+<span class="font-headline-md text-primary-container">YOU</span>
+</div>
+<div class="flex justify-center py-1">
+<span class="font-black text-slate-300 italic">VS</span>
+</div>
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full bg-slate-200" data-alt="A 3D character avatar with large round glasses and a blue beanie, rendered in a skeuomorphic style with soft studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEPks275TdaXynkbz4w1pldFhphlHpbgypniwId5cFu7pn7weieScvB61whZDJgXRkg4yMS0A2KFJPR_nX-lPpX8YdAUdfXsYZHYfZ2dd5LHXOUTgyBWaBCIh_SJp1tvmPa-XUzqrlaM4xG3tR9S8E5y3qF4Do1qi13a4F5F6pbJP6fAbPkjo5QvEqcK4EhN_t1yWcIS2HLqjAyxYXSz6ycVelmQHN1V9vmVjo59mVBN4woP5LSysh78MSX5uWWU_oDzkR2_K9YD0"/>
+<span class="font-headline-md text-on-surface">Wizard</span>
+</div>
+</div>
+<!-- Match 6 -->
+<div class="flex flex-col gap-2 p-3 bg-white rounded-lg bubble-node border border-slate-100 opacity-80">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full bg-slate-200" data-alt="A stylized 3D avatar of a skater character with a neon green cap and futuristic headphones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrYPPJUHT0pUQwa7YxovkvbYwygZBPP-A4OKoSuzOM9noScTRmx-eoTEGQWVWoAcxIgBGvY-KE6coKuuuhaTDZI2HKXjTw4Jj-piupy5pVeygNRRLBeLed4G3ipm3sYYOnlfxd4CNcckaIyLe5ErcsBnFClEkFnxJx3gqw3ynGm7_VFnMfvAFVQq44M3P1lAQUVn6UVFL0vZaXpotnsbajRxTtZh3k1xkqmx4YgH7oZgY-n1Ixek2sVP1U3DZ0g0IlY4YFhW6kmF4"/>
+<span class="font-label-bold">SkaterG</span>
+</div>
+<div class="h-[2px] bg-slate-100"></div>
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full bg-slate-200" data-alt="A 3D character avatar of a young explorer with a khaki hat and a bright yellow scarf." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7Hc9OMUnD2zRqF17Va0O-C0mW2p_0k_cUMcbWJd26EwhguaRFnC-B7sS0Scv4dCGPevDzD0e-4WBEAn9BfLBVtSbnybuXnSrV9ddahWq9ACgb0fKl8XghtNvtZcPyL8CeYQbj7frGJ2sP5ehIPUvzdL5JJ6vHvyqsAkzhJJoa2ZhOSZcdyhYgXjtWpiKsvSzZKN_vCv8FS_yODUOKEd73B7JJwgeKSDNC9FeiW9EjqXOnzXPNb8eiNstJxM8UTfL88_9EF1bEvd8"/>
+<span class="font-label-bold">WildDuo</span>
+</div>
+</div>
+</div>
+<!-- Connectors SF to Finals -->
+<div class="absolute right-[33%] top-0 bottom-0 w-8 flex flex-col justify-center pointer-events-none">
+<div class="h-64 border-r-4 border-t-4 border-b-4 border-slate-100 rounded-r-xl"></div>
+</div>
+<!-- Finals -->
+<div class="flex flex-col justify-center flex-1 pl-12">
+<div class="flex flex-col items-center gap-6">
+<div class="relative">
+<div class="absolute -top-12 left-1/2 -translate-x-1/2">
+<span class="material-symbols-outlined text-6xl text-yellow-400 drop-shadow-xl" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+</div>
+<div class="w-32 h-32 rounded-full bg-slate-100 border-4 border-dashed border-slate-300 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-slate-300">lock</span>
+</div>
+</div>
+<span class="font-display-xl text-slate-300 text-3xl">FINALS</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Call to Action -->
+<div class="fixed bottom-28 left-0 w-full px-6 flex justify-center z-40">
+<button class="w-full max-w-sm h-button-height glass-candy-primary rounded-lg text-white font-headline-lg flex items-center justify-center gap-3 active:scale-90 transition-transform haptic-feedback">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                PLAY MATCH
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 bg-white/95 dark:bg-slate-900/95 border-t-4 border-pink-100 dark:border-pink-900/30 shadow-[0_-8px_20px_0_rgba(255,16,240,0.1)] rounded-t-[40px] h-24">
+<a class="flex flex-col items-center justify-center text-slate-400 p-3 hover:text-pink-400 transition-colors active:scale-90 haptic-feedback" href="#">
+<span class="material-symbols-outlined text-3xl">sports_esports</span>
+<span class="font-plus-jakarta-sans font-bold text-[11px]">Play</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-pink-500 text-white rounded-full p-3 shadow-[0_4px_0_0_#be185d] scale-110 active:scale-90 haptic-feedback" href="#">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+<span class="font-plus-jakarta-sans font-bold text-[11px]">Brackets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 p-3 hover:text-pink-400 transition-colors active:scale-90 haptic-feedback" href="#">
+<span class="material-symbols-outlined text-3xl">local_mall</span>
+<span class="font-plus-jakarta-sans font-bold text-[11px]">Store</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 p-3 hover:text-pink-400 transition-colors active:scale-90 haptic-feedback" href="#">
+<span class="material-symbols-outlined text-3xl">group</span>
+<span class="font-plus-jakarta-sans font-bold text-[11px]">Social</span>
+</a>
+</nav>
+</body></html>

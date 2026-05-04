@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#ffaced",
+                    "tertiary-fixed-dim": "#00dddd",
+                    "on-background": "#270058",
+                    "surface-variant": "#ebdcff",
+                    "surface-container-high": "#f0e3ff",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#69fd5d",
+                    "on-primary-fixed": "#390035",
+                    "primary-container": "#d100c5",
+                    "tertiary-fixed": "#00fbfb",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#75ff68",
+                    "on-surface": "#270058",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#ffd7f2",
+                    "on-tertiary-fixed-variant": "#004f4f",
+                    "surface-container-low": "#f9f0ff",
+                    "background": "#fef7ff",
+                    "on-surface-variant": "#564051",
+                    "on-primary-container": "#fffbff",
+                    "surface": "#fef7ff",
+                    "primary-fixed-dim": "#ffaced",
+                    "surface-bright": "#fef7ff",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#ab00a1",
+                    "primary": "#a7009d",
+                    "outline": "#896f82",
+                    "on-secondary-fixed": "#002201",
+                    "surface-dim": "#e4d2ff",
+                    "tertiary-container": "#008282",
+                    "outline-variant": "#ddbed2",
+                    "on-tertiary-fixed": "#002020",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#4ce346",
+                    "on-tertiary-container": "#f3fffe",
+                    "inverse-on-surface": "#f7edff",
+                    "tertiary": "#006767",
+                    "surface-container": "#f5eaff",
+                    "secondary": "#006e0a",
+                    "on-secondary-container": "#00730b",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#005306",
+                    "on-primary-fixed-variant": "#83007b",
+                    "surface-container-highest": "#ebdcff",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#3f137d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "button-height": "64px",
+                    "container-padding": "24px",
+                    "touch-target-min": "48px",
+                    "element-gap": "16px"
+            },
+            "fontFamily": {
+                    "display-xl": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-bold": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glossy-overlay {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 50%);
+        }
+        .bubble-glow {
+            box-shadow: inset 0 4px 12px rgba(255, 255, 255, 0.8), inset 0 -4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background overflow-hidden">
+<!-- Background Screen: Power-Up Shop (Blurred) -->
+<div class="fixed inset-0 z-0 blur-md scale-105 saturate-150">
+<!-- TopAppBar Placeholder -->
+<header class="bg-pink-500 flex justify-between items-center px-6 h-20 rounded-b-[40px] border-b-4 border-pink-700">
+<span class="material-symbols-outlined text-white">menu</span>
+<h1 class="font-['Plus_Jakarta_Sans'] font-black uppercase tracking-wider text-2xl text-white drop-shadow-[0_2px_0_rgba(0,0,0,0.2)]">Bubble Pop!</h1>
+<div class="bg-pink-700 rounded-full px-4 py-1 text-white font-bold">1,250</div>
+</header>
+<!-- Shop Content Mockup -->
+<main class="p-6 grid grid-cols-2 gap-4 pt-28">
+<div class="bg-surface-container-high h-48 rounded-lg shadow-lg border-b-4 border-pink-200"></div>
+<div class="bg-surface-container-high h-48 rounded-lg shadow-lg border-b-4 border-pink-200"></div>
+<div class="bg-surface-container-high h-48 rounded-lg shadow-lg border-b-4 border-pink-200"></div>
+<div class="bg-surface-container-high h-48 rounded-lg shadow-lg border-b-4 border-pink-200"></div>
+</main>
+</div>
+<!-- Dark Overlay Backdrop -->
+<div class="fixed inset-0 bg-on-background/40 backdrop-blur-sm z-10"></div>
+<!-- Purchase Confirmation Modal -->
+<div class="fixed inset-0 flex items-center justify-center z-50 p-container-padding">
+<div class="bg-white w-full max-w-sm rounded-xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.3)] border-[8px] border-on-background relative flex flex-col items-center">
+<!-- Modal Header -->
+<div class="w-full bg-primary py-6 flex justify-center items-center relative overflow-hidden">
+<div class="absolute inset-0 glossy-overlay"></div>
+<h2 class="font-headline-md text-white uppercase tracking-widest drop-shadow-[0_2px_0_rgba(0,0,0,0.3)] z-10">
+                    CONFIRM PURCHASE
+                </h2>
+</div>
+<!-- Modal Body -->
+<div class="p-8 flex flex-col items-center w-full bg-surface-container-lowest">
+<!-- Item Preview: Fireball in Bubble -->
+<div class="relative w-40 h-40 mb-6 group">
+<!-- The Bubble -->
+<div class="absolute inset-0 bg-gradient-to-br from-pink-200 to-white rounded-full bubble-glow border-4 border-white shadow-xl flex items-center justify-center overflow-hidden">
+<img class="w-3/4 h-3/4 object-contain drop-shadow-[0_8px_12px_rgba(255,80,0,0.4)]" data-alt="A highly detailed glossy 3D fireball magical booster icon glowing with intense orange and red energy floating inside a transparent soap bubble with iridescent reflections. The style is high-end casual gaming art with soft ambient occlusion, vibrant colors, and a tactile toy-like finish consistent with the Bubble Pop game aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcCTMhDDEXpliW8qYcItVx9Vlyr6UP0ZB1H0wmrzPJmoV_Vl2OW2PywcI6JRt4TOuIEyNXVUsNb0gD0lw7bEag4ASpt62gngTica4zYI5nGrz3fNif2wydVWFFPSCf6sIZQXPdGjCLFYM9RLLSvS_7xoZ7r9oezBpWVXOk1QbO1L0_pM425-iCu1lI851n3eOE8PN7WZjmdvsFtDAAuAYML9U_bL0l1XqczhhaKMl5R1B3w9oiQJUzre_SbBtpVi99We6LrVpesxc"/>
+<div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/30 to-white/60 pointer-events-none"></div>
+</div>
+</div>
+<!-- Item Description -->
+<div class="text-center mb-6">
+<p class="font-headline-md text-on-background mb-2">Pack of 5 Fireball Boosters</p>
+<div class="flex items-center justify-center gap-2 bg-yellow-100 px-4 py-2 rounded-full border-2 border-yellow-400">
+<span class="material-symbols-outlined text-yellow-600 font-black" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+<span class="font-display-xl text-yellow-700 leading-none">500</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="w-full flex flex-col gap-4">
+<!-- Confirm Button (Green Candy) -->
+<button class="group relative w-full h-button-height bg-secondary-container rounded-lg border-b-[6px] border-secondary overflow-hidden active:translate-y-1 active:border-b-0 transition-all duration-75">
+<div class="absolute inset-0 glossy-overlay"></div>
+<span class="relative font-display-xl text-white uppercase text-2xl drop-shadow-[0_2px_0_rgba(0,0,0,0.3)]">CONFIRM</span>
+</button>
+<!-- Cancel Button (Soft Grey) -->
+<button class="w-full py-3 font-label-bold text-outline hover:text-on-surface transition-colors uppercase tracking-widest">
+                        CANCEL
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- BottomNavBar (Suppressed/Hidden as per Focus/Transactional Rule) -->
+<!-- But shown here for reference to the requested aesthetic -->
+<nav class="fixed bottom-0 left-0 w-full h-24 bg-white flex justify-around items-center px-4 pb-safe rounded-t-[40px] border-t-4 border-slate-100 z-0 opacity-50 blur-[2px]">
+<div class="flex flex-col items-center justify-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="sports_esports">sports_esports</span>
+<span class="font-['Plus_Jakarta_Sans'] font-bold text-[12px]">Play</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#FF10F0] text-white rounded-full px-6 py-2 shadow-[inset_0_4px_0_rgba(255,255,255,0.4),0_4px_0_rgba(180,0,150,1)]">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-['Plus_Jakarta_Sans'] font-bold text-[12px]">Shop</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-['Plus_Jakarta_Sans'] font-bold text-[12px]">Social</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400">
+<span class="material-symbols-outlined" data-icon="celebration">celebration</span>
+<span class="font-['Plus_Jakarta_Sans'] font-bold text-[12px]">Events</span>
+</div>
+</nav>
+</body></html>

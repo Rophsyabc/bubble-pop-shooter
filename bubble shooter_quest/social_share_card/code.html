@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bubble Pop! - New High Score</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .glossy-overlay {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%);
+        }
+        .candy-button {
+            box-shadow: 
+                0 4px 0 0 #83007b,
+                inset 0 2px 4px rgba(255, 255, 255, 0.6);
+        }
+        .bubble-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#00fbfb",
+                        "tertiary": "#006767",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#002201",
+                        "inverse-primary": "#ffaced",
+                        "on-primary-fixed-variant": "#83007b",
+                        "on-tertiary-fixed-variant": "#004f4f",
+                        "on-tertiary-fixed": "#002020",
+                        "surface-dim": "#e4d2ff",
+                        "inverse-on-surface": "#f7edff",
+                        "primary-fixed": "#ffd7f2",
+                        "surface-variant": "#ebdcff",
+                        "surface-container-highest": "#ebdcff",
+                        "on-tertiary-container": "#f3fffe",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#69fd5d",
+                        "on-surface": "#270058",
+                        "primary-fixed-dim": "#ffaced",
+                        "on-primary-fixed": "#390035",
+                        "tertiary-fixed-dim": "#00dddd",
+                        "surface-tint": "#ab00a1",
+                        "on-error-container": "#93000a",
+                        "background": "#fef7ff",
+                        "surface-container-low": "#f9f0ff",
+                        "surface": "#fef7ff",
+                        "outline": "#896f82",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#00730b",
+                        "surface-bright": "#fef7ff",
+                        "on-surface-variant": "#564051",
+                        "secondary-fixed-dim": "#4ce346",
+                        "surface-container-high": "#f0e3ff",
+                        "surface-container": "#f5eaff",
+                        "inverse-surface": "#3f137d",
+                        "error-container": "#ffdad6",
+                        "secondary": "#006e0a",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#008282",
+                        "primary": "#a7009d",
+                        "on-primary-container": "#fffbff",
+                        "on-background": "#270058",
+                        "primary-container": "#d100c5",
+                        "on-secondary-fixed-variant": "#005306",
+                        "outline-variant": "#ddbed2",
+                        "secondary-fixed": "#75ff68"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target-min": "48px",
+                        "button-height": "64px",
+                        "unit": "8px",
+                        "element-gap": "16px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-bold": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                        "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background overflow-hidden h-screen w-screen flex items-center justify-center">
+<!-- Blurred Gameplay Background Canvas -->
+<div class="fixed inset-0 z-0 overflow-hidden">
+<div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1614850523296-d8c1af93d400?auto=format&amp;fit=crop&amp;q=80&amp;w=2070')] bg-cover bg-center blur-2xl scale-110" data-alt="A vibrant and chaotic casual mobile game screen featuring hundreds of translucent, colorful bubbles in fuchsia, cyan, and lime green floating across a soft gradient background. The lighting is high-key and cheerful, with many bubbles overlapping and creating a soft bokeh effect. The overall atmosphere is energetic, playful, and high-energy, perfectly capturing a moment of intense gameplay in a bubble-popping arcade game."></div>
+<!-- Background Bubbles (Decorative) -->
+<div class="absolute top-20 left-10 w-32 h-32 rounded-full bg-primary-container/20 border-4 border-white/30 backdrop-blur-sm bubble-float"></div>
+<div class="absolute bottom-40 right-20 w-48 h-48 rounded-full bg-secondary-container/20 border-4 border-white/30 backdrop-blur-sm bubble-float" style="animation-delay: 1s"></div>
+<div class="absolute top-1/2 left-1/4 w-24 h-24 rounded-full bg-tertiary-fixed/20 border-4 border-white/30 backdrop-blur-sm bubble-float" style="animation-delay: 2s"></div>
+</div>
+<!-- Modal Overlay Backdrop -->
+<div class="fixed inset-0 bg-on-surface/40 backdrop-blur-sm z-10"></div>
+<!-- Social Share Card Modal -->
+<div class="relative z-20 w-full max-w-[400px] px-container-padding animate-in fade-in zoom-in duration-300">
+<div class="bg-surface-container-lowest border-[8px] border-on-surface rounded-lg shadow-[0_24px_60px_-15px_rgba(167,0,157,0.4)] overflow-visible flex flex-col items-center pt-12 pb-10 px-8 text-center relative">
+<!-- Close Button -->
+<button class="absolute -top-4 -right-4 bg-on-surface text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined">close</span>
+</button>
+<!-- Decorative Header Gem -->
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-gradient-to-b from-primary-container to-primary px-8 py-2 rounded-full border-4 border-on-surface shadow-lg">
+<span class="font-display-xl text-white text-lg tracking-widest uppercase">VICTORY!</span>
+</div>
+<!-- Player Avatar Cluster -->
+<div class="relative mb-element-gap">
+<div class="w-32 h-32 rounded-full border-[6px] border-on-surface bg-primary shadow-xl overflow-hidden relative">
+<img alt="Player Avatar" class="w-full h-full object-cover" data-alt="A close-up portrait of a cheerful, stylish gamer girl with bright colored hair and vibrant lighting. She is smiling excitedly at the camera, reflecting a high-energy and joyful personality. The background is a soft-focus studio setting with pink and purple neon highlights, perfectly matching the Bubble Pop game aesthetic. The portrait is framed in a circular, glossy shape with a glass-like shine on the top edge." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwnONCmM7HqZcSAxZtQ0NZs-B7MV5MDmue92gmsC5c7FkbHXo11wfEa7gyK9TQGNiJUbIEgvs9DJh6PLWk4oi_s01kjVEp6U46WSBJvaoJGf7GnBOgEVklPMA5ty2lJUHxx_c2sLj_teuWyB_Q1T-wBVBdb0x7u7g3YSj7UPPjdsz4x_sfOMz1D4LMR1MBLcRV66Cg5wdgF8k2gxU9qQqQsUHxTUJwp5AVi10y_zhx7gNtf7y2aWOZ0FRMBMYvv8xDhA2SMnTF9GE"/>
+<div class="absolute inset-0 glossy-overlay pointer-events-none"></div>
+</div>
+<!-- Sparkle Icons -->
+<div class="absolute -top-2 -right-2 bg-tertiary-fixed text-on-tertiary-fixed p-2 rounded-full border-2 border-on-surface shadow-md">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="absolute -bottom-2 -left-2 bg-secondary-container text-on-secondary-container p-2 rounded-full border-2 border-on-surface shadow-md">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- Content Area -->
+<div class="space-y-2 mb-8">
+<h2 class="font-display-xl text-primary text-headline-lg drop-shadow-sm italic">NEW HIGH SCORE!</h2>
+<div class="bg-surface-container-high rounded-lg p-4 border-4 border-primary-fixed-dim shadow-inner">
+<p class="font-display-xl text-primary-container text-[42px] leading-none mb-1">125,400</p>
+<div class="flex items-center justify-center gap-2">
+<span class="bg-on-surface text-tertiary-fixed px-3 py-1 rounded-full font-label-bold text-xs">GLOBAL RANK #42</span>
+</div>
+</div>
+</div>
+<!-- Interactive Share Button -->
+<button class="candy-button w-full h-button-height bg-gradient-to-b from-primary-container to-primary text-white font-display-xl text-body-lg rounded-full flex items-center justify-center gap-3 transition-all active:translate-y-1 active:shadow-none mb-4 group">
+<span class="material-symbols-outlined group-hover:scale-125 transition-transform">share</span>
+                SHARE TO FRIENDS
+            </button>
+<!-- Secondary Actions -->
+<div class="flex gap-4 w-full">
+<button class="flex-1 py-3 bg-surface-container-high rounded-full border-2 border-outline-variant font-label-bold text-on-surface-variant flex items-center justify-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-lg">download</span>
+                    SAVE
+                </button>
+<button class="flex-1 py-3 bg-surface-container-high rounded-full border-2 border-outline-variant font-label-bold text-on-surface-variant flex items-center justify-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-lg">replay</span>
+                    REPLAY
+                </button>
+</div>
+</div>
+<!-- Floating Confetti Elements (SVG-based for lightness) -->
+<div class="absolute -top-10 -left-10 w-20 h-20 opacity-80 bubble-float" style="animation-delay: 0.5s">
+<span class="material-symbols-outlined text-secondary text-5xl" style="font-variation-settings: 'FILL' 1;">celebration</span>
+</div>
+<div class="absolute -bottom-10 -right-10 w-20 h-20 opacity-80 bubble-float" style="animation-delay: 1.5s">
+<span class="material-symbols-outlined text-tertiary text-5xl" style="font-variation-settings: 'FILL' 1;">auto_awesome_motion</span>
+</div>
+</div>
+<!-- Hidden Shell Navigation (Suppressed per task guidelines for splash screens) -->
+<!-- The presence of the TopAppBar/BottomNavBar would clutter this specific focused interaction -->
+</body></html>

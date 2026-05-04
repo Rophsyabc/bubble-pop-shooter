@@ -1,0 +1,198 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#ffd7f2",
+                        "surface-bright": "#fef7ff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#004f4f",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#00fbfb",
+                        "secondary": "#006e0a",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#4ce346",
+                        "on-primary-container": "#fffbff",
+                        "primary": "#a7009d",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#005306",
+                        "on-primary-fixed-variant": "#83007b",
+                        "outline-variant": "#ddbed2",
+                        "on-error": "#ffffff",
+                        "surface-container": "#f5eaff",
+                        "inverse-primary": "#ffaced",
+                        "on-tertiary-fixed": "#002020",
+                        "surface-variant": "#ebdcff",
+                        "on-surface-variant": "#564051",
+                        "on-secondary-container": "#00730b",
+                        "inverse-on-surface": "#f7edff",
+                        "secondary-fixed": "#75ff68",
+                        "outline": "#896f82",
+                        "on-tertiary-container": "#f3fffe",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#ebdcff",
+                        "tertiary-container": "#008282",
+                        "surface-tint": "#ab00a1",
+                        "on-secondary-fixed": "#002201",
+                        "background": "#fef7ff",
+                        "on-surface": "#270058",
+                        "on-background": "#270058",
+                        "tertiary": "#006767",
+                        "secondary-container": "#69fd5d",
+                        "error": "#ba1a1a",
+                        "surface": "#fef7ff",
+                        "surface-container-low": "#f9f0ff",
+                        "primary-fixed-dim": "#ffaced",
+                        "tertiary-fixed-dim": "#00dddd",
+                        "surface-container-high": "#f0e3ff",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#d100c5",
+                        "surface-dim": "#e4d2ff",
+                        "inverse-surface": "#3f137d",
+                        "on-primary-fixed": "#390035"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "element-gap": "16px",
+                        "unit": "8px",
+                        "touch-target-min": "48px",
+                        "button-height": "64px"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .candy-gloss {
+            background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 50%);
+        }
+        .bubble-float {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-['Plus_Jakarta_Sans'] text-on-surface overflow-hidden">
+<!-- Blurred Background Context -->
+<div class="fixed inset-0 z-0">
+<img class="w-full h-full object-cover blur-xl scale-110 opacity-40" data-alt="A mystical deep space nebula filled with swirling purple and pink cosmic gas, distant twinkling stars, and soft ethereal light. The atmosphere is dreamy and vibrant, creating a lush, high-contrast backdrop that feels both expansive and playful, following a light-mode friendly aesthetic with bright highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIHk-Wd-C_AbHqLHJiuxmbyMlDBI4MyjB7lR-i72U0rOsUHzZuyWipcyKqH0kApp9O50eWEZ4V9pwVoiLQ8-CWtqk-U0o5RWhnSBiYDmjrg7PRV-bB838wmyTXC1lNPkpS5GR4n7oDyPll3n1iSt0917uZVeATrlt3AQweqAWrTi5oCJfT_tPoiWQvGleJchPJACphj8b6mcX6GmWYU0yWPkxuO55J511fC3N_fUYXlEyrlITxCiQLrRPzwaInBJGMt4w__CiY4E8"/>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md rounded-b-[40px] border-b-4 border-pink-200 dark:border-pink-900 shadow-[0_8px_0_0_rgba(255,16,240,0.2)]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-pink-500 text-2xl" data-icon="arrow_back">arrow_back</span>
+</div>
+<h1 class="text-xl font-['Plus_Jakarta_Sans'] font-black uppercase tracking-wider text-pink-600 dark:text-pink-400 drop-shadow-sm">Level 42</h1>
+<button class="text-pink-500 font-bold hover:scale-105 transition-transform active:scale-95">Help</button>
+</header>
+<main class="relative z-10 pt-28 pb-32 px-6 flex flex-col items-center min-h-screen">
+<!-- Goals Section -->
+<section class="w-full max-w-sm bg-white/60 backdrop-blur-md rounded-xl p-6 border-4 border-white shadow-xl flex flex-col items-center gap-4">
+<h2 class="text-on-primary-fixed-variant font-black uppercase tracking-tighter text-sm italic">Collect the Bubbles!</h2>
+<div class="flex justify-center gap-6">
+<!-- Goal Item 1 -->
+<div class="flex flex-col items-center gap-2">
+<div class="relative w-16 h-16 rounded-full bg-gradient-to-br from-pink-300 to-pink-500 shadow-lg border-2 border-white/50 overflow-hidden">
+<div class="absolute inset-0 candy-gloss"></div>
+<div class="absolute top-1 right-2 w-4 h-2 bg-white/40 rounded-full rotate-45"></div>
+</div>
+<span class="text-primary font-black text-xl">10</span>
+</div>
+<!-- Goal Item 2 -->
+<div class="flex flex-col items-center gap-2">
+<div class="relative w-16 h-16 rounded-full bg-gradient-to-br from-tertiary-fixed-dim to-tertiary-container shadow-lg border-2 border-white/50 overflow-hidden">
+<div class="absolute inset-0 candy-gloss"></div>
+<div class="absolute top-1 right-2 w-4 h-2 bg-white/40 rounded-full rotate-45"></div>
+</div>
+<span class="text-tertiary font-black text-xl">15</span>
+</div>
+</div>
+</section>
+<!-- Character & Speech Bubble -->
+<div class="flex-1 flex flex-col items-center justify-center w-full gap-6 my-4">
+<div class="relative bg-white p-5 rounded-3xl border-4 border-primary shadow-[8px_8px_0_0_rgba(167,0,157,0.1)] max-w-xs bubble-float">
+<p class="text-on-surface font-bold text-center leading-tight">
+                    Ready to pop some bubbles? Use the <span class="text-primary">Rainbow Pop</span> for big clusters!
+                </p>
+<!-- Speech Bubble Tail -->
+<div class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-white border-r-4 border-b-4 border-primary rotate-45"></div>
+</div>
+<div class="w-48 h-48 relative">
+<img class="w-full h-full object-contain drop-shadow-2xl" data-alt="A cute, expressive 3D bubble character with large, soulful eyes and a tiny smiling mouth. The character has a iridescent, glossy texture reflecting vibrant pink and teal highlights. It floats joyfully in the center of the frame, surrounded by tiny sparkling particle effects, rendered in a high-fidelity skeuomorphic toy-like style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvGFH1s4YIsMU9BCb4ElWSzuMLzA_TVHbVNd9i3i3eSvwmLBMRkcqVtGW6pbR68XO6p6ZOvKUqB65EAmQE6fNRW-lrOniDdBklJ-tPkCLmfZhwOoYjGSHsyCMv94wMW7i_60tFpjOWCNhWQFD9fwc0m9ygwTNV4aU5WDxEcA-_gAuAIDNTBbcUtZPUElD2GYl-yyxRNldM8yFeaeNtZqcTWEHeQsHhpCW0e6m8ifdvxsuI5T5JW9sC3wSNkRgAwBLv6Ak8p-tzCM8"/>
+</div>
+</div>
+<!-- Boosters Section -->
+<section class="w-full max-w-md pb-12">
+<div class="flex justify-around items-end px-4">
+<!-- Booster 1 -->
+<div class="flex flex-col items-center gap-3">
+<div class="relative group cursor-pointer active:scale-95 transition-all">
+<div class="w-16 h-16 rounded-full bg-gradient-to-tr from-orange-400 to-yellow-300 border-4 border-white shadow-lg flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 candy-gloss"></div>
+<span class="material-symbols-outlined text-white text-3xl drop-shadow-md" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<button class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-8 h-8 bg-secondary-container text-on-secondary-fixed rounded-full flex items-center justify-center border-4 border-white shadow-md font-black text-xl">+</button>
+</div>
+<span class="text-xs font-black text-on-surface-variant uppercase tracking-widest">Rainbow</span>
+</div>
+<!-- Booster 2 -->
+<div class="flex flex-col items-center gap-3">
+<div class="relative group cursor-pointer active:scale-95 transition-all">
+<div class="w-20 h-20 rounded-full bg-gradient-to-tr from-error to-orange-500 border-4 border-white shadow-lg flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 candy-gloss"></div>
+<span class="material-symbols-outlined text-white text-4xl drop-shadow-md" data-icon="local_fire_department">local_fire_department</span>
+</div>
+<button class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-8 h-8 bg-secondary-container text-on-secondary-fixed rounded-full flex items-center justify-center border-4 border-white shadow-md font-black text-xl">+</button>
+</div>
+<span class="text-xs font-black text-on-surface-variant uppercase tracking-widest">Fireball</span>
+</div>
+<!-- Booster 3 -->
+<div class="flex flex-col items-center gap-3">
+<div class="relative group cursor-pointer active:scale-95 transition-all">
+<div class="w-16 h-16 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-300 border-4 border-white shadow-lg flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 candy-gloss"></div>
+<span class="material-symbols-outlined text-white text-3xl drop-shadow-md" data-icon="shield">shield</span>
+</div>
+<button class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-8 h-8 bg-secondary-container text-on-secondary-fixed rounded-full flex items-center justify-center border-4 border-white shadow-md font-black text-xl">+</button>
+</div>
+<span class="text-xs font-black text-on-surface-variant uppercase tracking-widest">Shield</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Action Button -->
+<footer class="fixed bottom-0 left-0 w-full p-8 flex justify-center z-50">
+<button class="relative group w-full max-w-xs h-[72px] bg-gradient-to-b from-secondary-fixed to-secondary rounded-full border-b-8 border-on-secondary-fixed-variant shadow-[0_12px_24px_rgba(0,110,10,0.4)] active:translate-y-1 active:border-b-4 transition-all duration-75 overflow-hidden">
+<div class="absolute inset-0 candy-gloss opacity-60"></div>
+<span class="relative text-white font-black text-3xl tracking-widest drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">PLAY</span>
+</button>
+</footer>
+<!-- Bottom Nav Bar (Suppressed for transactional screen as per protocol, but defined in JSON) -->
+<!-- The user is in a focused journey (Level Intro), so the Shell Visibility Rule suppresses the global nav to prioritize the canvas. -->
+</body></html>

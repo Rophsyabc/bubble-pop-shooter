@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bubble Pop! - Victory Podium</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom Glossy Candy Effect */
+        .glass-candy {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 50%);
+            box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.4);
+        }
+        .podium-bevel {
+            box-shadow: 0 8px 0 0 rgba(0, 0, 0, 0.15), inset 0 4px 0 rgba(255, 255, 255, 0.3);
+        }
+        .floating {
+            transform: translateY(0px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#002201",
+                        "background": "#fef7ff",
+                        "tertiary-container": "#008282",
+                        "surface-tint": "#ab00a1",
+                        "secondary-container": "#69fd5d",
+                        "error": "#ba1a1a",
+                        "surface": "#fef7ff",
+                        "on-surface": "#270058",
+                        "on-background": "#270058",
+                        "tertiary": "#006767",
+                        "inverse-on-surface": "#f7edff",
+                        "secondary-fixed": "#75ff68",
+                        "outline": "#896f82",
+                        "on-tertiary-container": "#f3fffe",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#ebdcff",
+                        "primary-fixed-dim": "#ffaced",
+                        "tertiary-fixed-dim": "#00dddd",
+                        "surface-container-high": "#f0e3ff",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#e4d2ff",
+                        "inverse-surface": "#3f137d",
+                        "on-primary-fixed": "#390035",
+                        "primary-container": "#d100c5",
+                        "surface-container-low": "#f9f0ff",
+                        "on-tertiary-fixed-variant": "#004f4f",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#00fbfb",
+                        "secondary": "#006e0a",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#4ce346",
+                        "on-primary-container": "#fffbff",
+                        "primary-fixed": "#ffd7f2",
+                        "surface-bright": "#fef7ff",
+                        "on-tertiary-fixed": "#002020",
+                        "inverse-primary": "#ffaced",
+                        "on-secondary-container": "#00730b",
+                        "surface-variant": "#ebdcff",
+                        "on-surface-variant": "#564051",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#a7009d",
+                        "on-error": "#ffffff",
+                        "surface-container": "#f5eaff",
+                        "on-secondary-fixed-variant": "#005306",
+                        "on-primary-fixed-variant": "#83007b",
+                        "outline-variant": "#ddbed2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target-min": "48px",
+                        "button-height": "64px",
+                        "container-padding": "24px",
+                        "element-gap": "16px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "label-bold": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                        "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background min-h-screen flex flex-col overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b-4 border-black/5 shadow-[0_4px_0_0_rgba(0,0,0,0.1)]">
+<button class="hover:scale-110 transition-transform duration-200 active:scale-90 text-fuchsia-500">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-plus-jakarta-sans font-black tracking-tight uppercase text-fuchsia-500 text-xl">VICTORY!</h1>
+<button class="hover:scale-110 transition-transform duration-200 active:scale-90 text-fuchsia-500">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-32 px-6 flex flex-col items-center justify-start bg-gradient-to-b from-primary/10 via-primary-container/20 to-background relative">
+<!-- Background Decorations (Decorative Elements) -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none">
+<div class="absolute top-20 left-10 w-12 h-12 rounded-full bg-primary/20 blur-xl"></div>
+<div class="absolute top-40 right-5 w-20 h-20 rounded-full bg-secondary-container/30 blur-2xl"></div>
+<div class="absolute bottom-40 left-1/2 -translate-x-1/2 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+</div>
+<!-- Tournament Title -->
+<div class="text-center mb-8">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-1">TOURNAMENT WINNERS</h2>
+<p class="font-label-bold text-label-bold text-outline-variant tracking-widest uppercase">Season 12: Bubble Blast</p>
+</div>
+<!-- 3D Podium Section -->
+<div class="w-full max-w-lg flex items-end justify-center gap-2 mb-12 mt-12 h-64">
+<!-- 2nd Place -->
+<div class="flex flex-col items-center w-1/3">
+<div class="relative mb-4 group transition-transform duration-300 hover:-translate-y-2">
+<div class="w-16 h-16 rounded-full border-4 border-slate-300 overflow-hidden bg-white shadow-lg">
+<img alt="BubbleWizard" class="w-full h-full object-cover" data-alt="A whimsical 3D cartoon avatar of a player named BubbleWizard, featuring stylized purple robes and a wizard hat made of bubbles. The character has a cheerful expression, set against a soft bokeh background of pink and purple lights, maintaining a high-quality gaming UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbMV_sjIp9U0zAvg2x6l-fKcah47z64KYlFedkGAHt1ZqH6iq36X5I9Ypj-IUY-gyIZZJVFwrXu0Vv4CfybdFEhy6fHn9dhfFUrBnUOhTNKpbmK4ciWzpO8UyYuDu9ytlmPZjk3bF5yDL5H0ZRyCtgHWnZs-AFpqBOEEtX_k9oIRu1maS0cPtUXe3S-ESMj_GN3EleABb-Zhkve8R7QiTBb4qThyAfJ3yIwdZou9cNlr8H2dx41ijdaZq89sRCESEadFDL2IIViw0"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-slate-300 w-8 h-8 rounded-full flex items-center justify-center border-2 border-white shadow-md">
+<span class="material-symbols-outlined text-sm text-slate-700 fill-icon" data-icon="military_tech">military_tech</span>
+</div>
+</div>
+<div class="w-full bg-slate-400 h-24 rounded-t-lg podium-bevel flex flex-col items-center pt-4">
+<span class="font-headline-md text-white">2</span>
+<span class="font-label-bold text-slate-100 uppercase text-[10px]">BubbleWizard</span>
+</div>
+</div>
+<!-- 1st Place (YOU) -->
+<div class="flex flex-col items-center w-2/5 z-10">
+<div class="relative mb-6 group transition-transform duration-300 hover:-translate-y-3">
+<!-- Laurel Wreath -->
+<div class="absolute -inset-4 flex items-center justify-center opacity-80">
+<span class="material-symbols-outlined text-7xl text-yellow-400 opacity-40 scale-150" data-icon="workspace_premium">workspace_premium</span>
+</div>
+<!-- Trophy -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2">
+<span class="material-symbols-outlined text-4xl text-yellow-400 drop-shadow-xl fill-icon" data-icon="emoji_events">emoji_events</span>
+</div>
+<div class="w-24 h-24 rounded-full border-8 border-yellow-400 overflow-hidden bg-white shadow-2xl relative z-10">
+<img alt="YOU" class="w-full h-full object-cover" data-alt="A colorful 3D avatar of the player representing 'YOU', with a bright, energetic smile and vibrant accessories. The character is styled in a trendy, casual gaming look with a glossy finish. The background is a celebration of golden sparkles and soft pink hues, emphasizing the victory state." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuh24ds0oKrpJLW5uCi2G0bDrD6wHSPoLqBzhN53s25zCbyHgN6x_tRqpyW3E22vrWQv-lxnWWZqHHJLnTuUQYvlB_fm74cd0nJu4p6caicT5choXpcQ5BF1ZE2PwsQ2wuA5ZSt7AKkFZHJa3iHVmPr4SvZN3y-_ST_gN6s-MuaiZJhfwABS1sZZPzvukw8YRkRyZcRTAEMexi4IqlRwv-qmCeuzAIayvkY3KLTqJjaS8TbcWinphAfsDcTsVgt7vl_bbJlSv14H8"/>
+</div>
+<div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-yellow-400 px-4 py-1 rounded-full border-2 border-white shadow-lg z-20">
+<span class="font-label-bold text-yellow-900 uppercase">WINNER</span>
+</div>
+</div>
+<div class="w-full bg-primary h-36 rounded-t-lg podium-bevel flex flex-col items-center pt-6 shadow-[0_0_30px_rgba(167,0,157,0.4)]">
+<span class="font-headline-lg text-white">1</span>
+<span class="font-headline-md text-white uppercase tracking-tighter">YOU</span>
+</div>
+</div>
+<!-- 3rd Place -->
+<div class="flex flex-col items-center w-1/3">
+<div class="relative mb-4 group transition-transform duration-300 hover:-translate-y-2">
+<div class="w-16 h-16 rounded-full border-4 border-amber-600/50 overflow-hidden bg-white shadow-lg">
+<img alt="PopStarX" class="w-full h-full object-cover" data-alt="A stylish 3D character avatar of a player named PopStarX, sporting cool sunglasses and neon-streaked hair. The visual style is playful and squishy, consistent with a modern casual arcade game. The setting is bright and colorful with a celebratory vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP5u490fu9svJdMvGs7FO2E67PZVQxuF1F_Tn2CBx-4duFM-Dzm4SRHk82qDQpH2mnY41hQOFDW9Tn70x8xqdODtcaZkz8GLyTgTZPT6Kek5zulPgRMmqO1qh1OQDBBldYiO1sRfBl93aS2SCr83zvyrH7JcoC9y3D0kIIRseF2ALawch7rJId7rq1_-Tco-k75NJD6_lNI0diIC06T8Bj3xjvCV8xyPQ_zDDriioh6v5yAYVKkCX-JvYxOXhPtyVMjzEIsgcgx4I"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-amber-600/70 w-8 h-8 rounded-full flex items-center justify-center border-2 border-white shadow-md">
+<span class="material-symbols-outlined text-sm text-white fill-icon" data-icon="military_tech">military_tech</span>
+</div>
+</div>
+<div class="w-full bg-amber-700/60 h-16 rounded-t-lg podium-bevel flex flex-col items-center pt-2">
+<span class="font-headline-md text-white">3</span>
+<span class="font-label-bold text-amber-100 uppercase text-[10px]">PopStarX</span>
+</div>
+</div>
+</div>
+<!-- Prize Section -->
+<div class="w-full max-w-sm bg-white rounded-xl border-4 border-black/5 shadow-lg p-6 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-2 bg-primary"></div>
+<h3 class="font-headline-md text-primary text-center mb-4">REWARDS WON</h3>
+<div class="space-y-3">
+<!-- Reward Item 1 -->
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg border-b-4 border-black/5 group-hover:scale-[1.02] transition-transform">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center text-yellow-600 shadow-inner">
+<span class="material-symbols-outlined fill-icon" data-icon="monetization_on">monetization_on</span>
+</div>
+<span class="font-body-lg text-on-surface">5,000 Coins</span>
+</div>
+<span class="material-symbols-outlined text-secondary-container" data-icon="check_circle">check_circle</span>
+</div>
+<!-- Reward Item 2 -->
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-lg border-b-4 border-black/5 group-hover:scale-[1.02] transition-transform">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 shadow-inner">
+<span class="material-symbols-outlined fill-icon" data-icon="local_fire_department">local_fire_department</span>
+</div>
+<span class="font-body-lg text-on-surface">3x Fireball Boosters</span>
+</div>
+<span class="material-symbols-outlined text-secondary-container" data-icon="check_circle">check_circle</span>
+</div>
+<!-- Reward Item 3 -->
+<div class="flex items-center justify-between p-3 bg-primary-fixed rounded-lg border-b-4 border-black/5 group-hover:scale-[1.02] transition-transform">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center text-primary shadow-inner">
+<span class="material-symbols-outlined fill-icon" data-icon="stars">stars</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-lg text-on-primary-fixed-variant leading-none">Tournament Champion</span>
+<span class="text-[10px] font-bold text-primary uppercase">New Badge!</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="verified">verified</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Call To Action & Footer -->
+<div class="fixed bottom-0 left-0 w-full px-6 pb-10 pt-4 bg-gradient-to-t from-white via-white/80 to-transparent z-50">
+<button class="w-full h-button-height bg-primary text-white font-headline-md rounded-lg shadow-[0_8px_0_0_#83007b] glass-candy flex items-center justify-center gap-3 active:translate-y-1 active:shadow-[0_4px_0_0_#83007b] transition-all duration-100 uppercase tracking-tight group">
+<span>CLAIM REWARDS &amp; CONTINUE</span>
+<span class="material-symbols-outlined group-hover:translate-x-2 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- BottomNavBar (Hidden but required by shell logic, suppressed because this is a focused victory screen) -->
+<!-- Navigation suppressed as per "The UX Goal" rule for focused/transactional journeys -->
+</body></html>

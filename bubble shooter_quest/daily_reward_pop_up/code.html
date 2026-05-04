@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bubble Blast - Daily Rewards</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#390035",
+                        "tertiary-container": "#008282",
+                        "on-background": "#270058",
+                        "on-tertiary-container": "#f3fffe",
+                        "on-tertiary-fixed": "#002020",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#e4d2ff",
+                        "on-secondary-fixed": "#002201",
+                        "on-primary-container": "#fffbff",
+                        "inverse-primary": "#ffaced",
+                        "surface-tint": "#ab00a1",
+                        "secondary-fixed-dim": "#4ce346",
+                        "primary-container": "#d100c5",
+                        "on-tertiary-fixed-variant": "#004f4f",
+                        "surface-variant": "#ebdcff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#00dddd",
+                        "on-primary-fixed-variant": "#83007b",
+                        "primary": "#a7009d",
+                        "on-secondary-fixed-variant": "#005306",
+                        "surface-container-high": "#f0e3ff",
+                        "surface-container-highest": "#ebdcff",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#006767",
+                        "secondary-container": "#69fd5d",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f9f0ff",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fef7ff",
+                        "tertiary-fixed": "#00fbfb",
+                        "secondary-fixed": "#75ff68",
+                        "outline-variant": "#ddbed2",
+                        "surface-bright": "#fef7ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#f5eaff",
+                        "on-surface-variant": "#564051",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#3f137d",
+                        "primary-fixed-dim": "#ffaced",
+                        "surface": "#fef7ff",
+                        "primary-fixed": "#ffd7f2",
+                        "on-surface": "#270058",
+                        "inverse-on-surface": "#f7edff",
+                        "secondary": "#006e0a",
+                        "outline": "#896f82",
+                        "on-secondary-container": "#00730b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "element-gap": "16px",
+                        "touch-target-min": "48px",
+                        "container-padding": "24px",
+                        "button-height": "64px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-bold": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                        "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-candy {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%);
+            box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.6), 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .3d-bevel-pink {
+            box-shadow: 0 6px 0 0 #83007b, 0 10px 20px rgba(167, 0, 157, 0.3);
+        }
+        .3d-bevel-green {
+            box-shadow: 0 6px 0 0 #005306, 0 10px 20px rgba(0, 110, 10, 0.3);
+        }
+        .inner-glow {
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8);
+        }
+        .bubble-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface min-h-screen relative overflow-hidden">
+<!-- Background Content (Blurred Main Menu) -->
+<div class="fixed inset-0 z-0 bg-[url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&amp;fit=crop&amp;q=80&amp;w=2000')] bg-cover bg-center opacity-40 blur-md" data-alt="A vibrant and abstract background for a mobile game menu featuring soft-focus bubbles and gelatinous spheres in shades of electric pink and deep purple. The lighting is high-key and cheerful, creating a dreamlike, playful atmosphere. The overall aesthetic is clean, glossy, and polished, typical of a modern casual puzzle game interface."></div>
+<!-- Top App Bar (Shared Component) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-white/80 backdrop-blur-md rounded-b-[40px] border-b-4 border-[#FF10F0]/20 shadow-[0_8px_0_0_rgba(255,16,240,0.2)]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container border-2 border-white shadow-sm overflow-hidden">
+<img alt="Player Profile" data-alt="A friendly, high-quality 3D avatar of a casual game player with a bright smile and stylish accessories. The avatar is rendered in a smooth, Pixar-like 3D style with vibrant colors that match the game's electric pink and purple palette. The character is set against a soft, neutral lavender background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWaEd1wLU0P8zbFfPAdQwC7pSUj5kyT8W8JruVL9hz-zD7aVM-KmqeVnYHN6fmgi6Sh1ZfRwng47YzViyzNxqrL8-xzb4gZc4HxsDVbJv4jDMACAP3GvFt4KvP4Sssop8jtH7w_sGkDrMmrs7kgJxEshlUPhN79832YmM-W88lTDiQr2rlRX6h5nV_Nkb-EoT5J3zJJWWVTWyfZQmUDlgk3PrnImR4FTy2bXm5Ud9X90AtkyNJ5xX-Yy_VeOUajEmmfmctvBSwSLA"/>
+</div>
+<h1 class="font-['Plus_Jakarta_Sans'] font-black tracking-tight text-2xl text-[#FF10F0] drop-shadow-[0_2px_0_rgba(0,0,0,0.1)]">Bubble Blast</h1>
+</div>
+<button class="text-[#FF10F0] hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-3xl" data-icon="settings">settings</span>
+</button>
+</header>
+<!-- Overlay Mask -->
+<div class="fixed inset-0 bg-on-background/60 backdrop-blur-sm z-[60] flex items-center justify-center p-6">
+<!-- Daily Rewards Card -->
+<div class="bg-surface-container-lowest w-full max-w-md rounded-xl border-[8px] border-on-background shadow-[0_16px_40px_rgba(0,0,0,0.5)] relative overflow-visible pt-12 pb-8 px-6">
+<!-- Header Badge -->
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-primary px-8 py-4 rounded-full border-4 border-on-background 3d-bevel-pink z-10">
+<h2 class="text-white font-headline-md text-headline-md whitespace-nowrap drop-shadow-md">DAILY REWARDS</h2>
+</div>
+<!-- Grid of Days -->
+<div class="grid grid-cols-3 gap-4 mb-6 mt-4">
+<!-- Day 1: Claimed -->
+<div class="aspect-square bg-secondary-container/30 rounded-lg border-2 border-secondary flex flex-col items-center justify-center relative p-2 shadow-inner">
+<span class="material-symbols-outlined text-secondary absolute top-1 right-1 text-xl font-bold" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[10px] font-black text-on-surface-variant uppercase mb-1">Day 1</span>
+<span class="material-symbols-outlined text-3xl text-amber-500" data-icon="monetization_on" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+<span class="text-[10px] font-black text-on-surface">50 Coins</span>
+</div>
+<!-- Day 2: Claimed -->
+<div class="aspect-square bg-secondary-container/30 rounded-lg border-2 border-secondary flex flex-col items-center justify-center relative p-2 shadow-inner">
+<span class="material-symbols-outlined text-secondary absolute top-1 right-1 text-xl font-bold" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[10px] font-black text-on-surface-variant uppercase mb-1">Day 2</span>
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="radio_button_checked" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+<span class="text-[10px] font-black text-on-surface">1 Bubble</span>
+</div>
+<!-- Day 3: Active/Current -->
+<div class="aspect-square bg-white rounded-lg border-4 border-primary flex flex-col items-center justify-center relative p-2 shadow-[0_4px_10px_rgba(167,0,157,0.2)]">
+<div class="absolute -top-2 -left-2 bg-primary text-white text-[8px] font-black px-2 py-1 rounded-full uppercase">Today</div>
+<span class="text-[10px] font-black text-primary uppercase mb-1">Day 3</span>
+<span class="material-symbols-outlined text-3xl text-amber-500 bubble-float" data-icon="monetization_on" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+<span class="text-[10px] font-black text-on-surface">150 Coins</span>
+</div>
+<!-- Day 4: Upcoming -->
+<div class="aspect-square bg-surface-container rounded-lg border-2 border-outline-variant flex flex-col items-center justify-center relative p-2 opacity-80">
+<span class="text-[10px] font-black text-on-surface-variant uppercase mb-1">Day 4</span>
+<span class="material-symbols-outlined text-3xl text-tertiary" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-[10px] font-black text-on-surface">1 Booster</span>
+</div>
+<!-- Day 5: Upcoming -->
+<div class="aspect-square bg-surface-container rounded-lg border-2 border-outline-variant flex flex-col items-center justify-center relative p-2 opacity-80">
+<span class="text-[10px] font-black text-on-surface-variant uppercase mb-1">Day 5</span>
+<span class="material-symbols-outlined text-3xl text-amber-500" data-icon="monetization_on" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+<span class="text-[10px] font-black text-on-surface">300 Coins</span>
+</div>
+<!-- Day 6: Upcoming -->
+<div class="aspect-square bg-surface-container rounded-lg border-2 border-outline-variant flex flex-col items-center justify-center relative p-2 opacity-80">
+<span class="text-[10px] font-black text-on-surface-variant uppercase mb-1">Day 6</span>
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="radio_button_checked" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+<span class="text-[10px] font-black text-on-surface">2 Bubbles</span>
+</div>
+</div>
+<!-- Day 7: Mega Reward -->
+<div class="w-full bg-gradient-to-b from-amber-50 to-amber-100 rounded-xl border-4 border-amber-400 p-4 flex items-center justify-between shadow-[0_4px_0_#d97706] mb-8 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle,rgba(255,255,255,0.8)_0%,transparent_70%)] opacity-50 group-hover:scale-150 transition-transform duration-1000"></div>
+<div class="relative z-10">
+<span class="text-xs font-black text-amber-700 uppercase block mb-1">Day 7 Special</span>
+<h3 class="text-headline-md font-headline-md text-amber-900 leading-tight">MYSTERY CHEST</h3>
+<p class="text-[10px] font-bold text-amber-700">BIG REWARDS AWAIT!</p>
+</div>
+<div class="relative z-10 w-20 h-20 flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl text-amber-500 drop-shadow-[0_4px_10px_rgba(245,158,11,0.5)] bubble-float" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+</div>
+</div>
+<!-- Claim Button -->
+<button class="w-full h-button-height bg-secondary rounded-lg flex items-center justify-center gap-3 text-white font-headline-md text-headline-md 3d-bevel-green glass-candy hover:scale-105 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-3xl" data-icon="stars" style="font-variation-settings: 'FILL' 1;">stars</span>
+                CLAIM NOW
+            </button>
+<p class="text-center mt-6 text-[12px] font-bold text-on-surface-variant uppercase tracking-widest">Resets in 14h 22m</p>
+</div>
+<!-- Floating Bubbles Decorative -->
+<div class="absolute top-10 right-10 w-16 h-16 bg-primary/20 rounded-full blur-xl animate-pulse"></div>
+<div class="absolute bottom-20 left-10 w-24 h-24 bg-tertiary/20 rounded-full blur-xl animate-pulse"></div>
+</div>
+<!-- Bottom Nav Bar (Shared Component) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white dark:bg-slate-900 rounded-t-[48px] border-t-4 border-black/5 shadow-[0_-8px_20px_rgba(0,0,0,0.1)]">
+<button class="text-slate-400 p-3 hover:bg-pink-50 rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined text-3xl" data-icon="home">home</span>
+</button>
+<button class="text-slate-400 p-3 hover:bg-pink-50 rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined text-3xl" data-icon="storefront">storefront</span>
+</button>
+<button class="text-slate-400 p-3 hover:bg-pink-50 rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined text-3xl" data-icon="leaderboard">leaderboard</span>
+</button>
+<button class="bg-[#FF10F0] text-white rounded-full p-3 shadow-[inset_0_4px_0_rgba(255,255,255,0.4),0_4px_0_rgba(0,0,0,0.2)] hover:scale-110 active:scale-90 transition-all">
+<span class="material-symbols-outlined text-3xl" data-icon="local_activity">local_activity</span>
+</button>
+</nav>
+</body></html>

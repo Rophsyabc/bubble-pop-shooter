@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .inner-glow-white {
+            box-shadow: inset 0 4px 8px rgba(255, 255, 255, 0.4);
+        }
+        .glass-candy {
+            background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 100%);
+        }
+        .bubble-float {
+            filter: blur(1px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#ebdcff",
+                        "outline": "#896f82",
+                        "on-tertiary-container": "#f3fffe",
+                        "secondary-fixed": "#75ff68",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f7edff",
+                        "surface": "#fef7ff",
+                        "secondary-container": "#69fd5d",
+                        "error": "#ba1a1a",
+                        "tertiary": "#006767",
+                        "on-surface": "#270058",
+                        "on-background": "#270058",
+                        "background": "#fef7ff",
+                        "on-secondary-fixed": "#002201",
+                        "tertiary-container": "#008282",
+                        "surface-tint": "#ab00a1",
+                        "surface-container-low": "#f9f0ff",
+                        "on-primary-fixed": "#390035",
+                        "inverse-surface": "#3f137d",
+                        "surface-dim": "#e4d2ff",
+                        "primary-container": "#d100c5",
+                        "tertiary-fixed-dim": "#00dddd",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#f0e3ff",
+                        "primary-fixed-dim": "#ffaced",
+                        "surface-bright": "#fef7ff",
+                        "primary-fixed": "#ffd7f2",
+                        "on-primary-container": "#fffbff",
+                        "secondary-fixed-dim": "#4ce346",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#006e0a",
+                        "tertiary-fixed": "#00fbfb",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#004f4f",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#f5eaff",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#ddbed2",
+                        "on-primary-fixed-variant": "#83007b",
+                        "on-secondary-fixed-variant": "#005306",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#a7009d",
+                        "on-secondary-container": "#00730b",
+                        "on-surface-variant": "#564051",
+                        "surface-variant": "#ebdcff",
+                        "on-tertiary-fixed": "#002020",
+                        "inverse-primary": "#ffaced"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target-min": "48px",
+                        "button-height": "64px",
+                        "element-gap": "16px",
+                        "container-padding": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-bold": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                        "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                        "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface min-h-screen overflow-hidden">
+<!-- Background Elements (Floating Bubbles) -->
+<div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+<div class="absolute inset-0 bg-gradient-to-b from-fuchsia-50 to-surface"></div>
+<!-- Decorative Bubbles -->
+<div class="absolute top-[10%] left-[15%] w-32 h-32 rounded-full bg-gradient-to-tr from-fuchsia-200/40 to-white/60 bubble-float shadow-lg shadow-fuchsia-100/50"></div>
+<div class="absolute top-[60%] right-[10%] w-48 h-48 rounded-full bg-gradient-to-bl from-blue-200/30 to-white/50 bubble-float shadow-xl shadow-blue-100/40"></div>
+<div class="absolute bottom-[20%] left-[5%] w-24 h-24 rounded-full bg-gradient-to-br from-yellow-100/40 to-white/60 bubble-float shadow-md shadow-yellow-100/30"></div>
+<div class="absolute top-[40%] right-[40%] w-16 h-16 rounded-full bg-gradient-to-t from-primary-fixed/40 to-white/60 bubble-float shadow-sm"></div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center bg-fuchsia-500 dark:bg-fuchsia-900 text-white dark:text-fuchsia-100 rounded-b-[32px] border-b-4 border-fuchsia-700 dark:border-fuchsia-950 shadow-[0_4px_0_rgba(0,0,0,0.2)] inner-glow-white">
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-white/20 hover:scale-110 active:scale-90 duration-100 transition-transform">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<h1 class="font-['Plus_Jakarta_Sans'] font-black uppercase tracking-tighter text-2xl font-black text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.2)]">BUBBLE POP!</h1>
+<div class="flex items-center gap-2 bg-black/20 px-4 py-2 rounded-full border border-white/20">
+<span class="material-symbols-outlined text-yellow-300" data-icon="stars" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-['Plus_Jakarta_Sans'] font-black">1000</span>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="relative z-10 pt-32 pb-24 px-container-padding flex flex-col items-center justify-center min-h-screen">
+<!-- Animated Hero Visual -->
+<div class="relative w-full max-w-sm aspect-square flex items-center justify-center mb-12">
+<div class="absolute w-[80%] h-[80%] bg-primary/10 rounded-full animate-pulse blur-3xl"></div>
+<img alt="Bubble Pop Hero Illustration" class="w-[85%] h-[85%] object-contain drop-shadow-[0_20px_30px_rgba(167,0,157,0.4)]" data-alt="A central vibrant illustration of a massive, glossy, translucent purple bubble surrounded by smaller colorful bubbles in lime green, sunny yellow, and electric blue. The bubbles feature high-key skeuomorphic lighting, glossy white highlights, and a gelatinous texture. The entire composition is set against a clean, light-mode background with soft gradients. The lighting is studio-quality, emphasizing depth and a toy-like tactile aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkn_iV_Ii97VKnTviljCx5tCyGPxtE7eqmiRFirZnt5mYGe8xeJU8IfHuBk5bUFFHtu_PMiTfnqqotpuLfbCegagSu7iRMkOUqm7TxuQ5rbQCz4BSBdeFHN2u1CwyNGke4-jYyy7c9kuQXVbyCOsOEAKIG2WuZuH0_N9DaEFue4BsaEW3afaaFNF-Uu918k0ZiXZFEUBjbl5sTOaWYCVNJxirj_UHdylOX2rw5Qqqpw-WEKdfHToitp_OASQf1NpU_iJ4K_EaykvM"/>
+</div>
+<!-- Call to Action Cluster -->
+<div class="w-full max-w-xs flex flex-col gap-6 items-center">
+<!-- Large PLAY Button -->
+<button class="w-full h-button-height bg-secondary-container text-on-secondary-container rounded-lg font-headline-md text-headline-md shadow-[0_8px_0_#005306] hover:translate-y-[2px] hover:shadow-[0_6px_0_#005306] active:translate-y-[8px] active:shadow-none transition-all duration-100 flex items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 glass-candy opacity-50 group-hover:opacity-70 transition-opacity"></div>
+<span class="relative flex items-center gap-3 drop-shadow-md">
+<span class="material-symbols-outlined text-[32px]" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                    PLAY
+                </span>
+</button>
+<!-- Secondary Actions -->
+<div class="flex gap-4 w-full">
+<button class="flex-1 h-button-height bg-surface-container-high text-primary rounded-lg border-b-4 border-surface-container-highest shadow-md hover:scale-105 active:scale-95 transition-transform flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="leaderboard" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+</button>
+<button class="flex-1 h-button-height bg-surface-container-high text-primary rounded-lg border-b-4 border-surface-container-highest shadow-md hover:scale-105 active:scale-95 transition-transform flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+</button>
+</div>
+<!-- Daily Reward Card -->
+<div class="w-full mt-4 p-4 bg-white/60 backdrop-blur-md rounded-lg border-2 border-fuchsia-100 shadow-[0_4px_15px_rgba(167,0,157,0.1)] flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center shadow-inner inner-glow-white border-b-4 border-yellow-600">
+<span class="material-symbols-outlined text-white" data-icon="redeem">redeem</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">Daily Gift</p>
+<p class="text-[10px] uppercase font-bold text-outline tracking-wider">Ready in 2h 45m</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-4 pb-6 h-24 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-t-[40px] border-t-4 border-fuchsia-100 dark:border-fuchsia-900 shadow-[0_-8px_20px_rgba(255,16,240,0.15)]">
+<!-- Shop -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-fuchsia-400 active:scale-95 transition-transform cubic-bezier(0.34,1.56,0.64,1)" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-['Plus_Jakarta_Sans'] font-bold text-[12px]">Shop</span>
+</a>
+<!-- Map -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-fuchsia-400 active:scale-95 transition-transform cubic-bezier(0.34,1.56,0.64,1)" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-['Plus_Jakarta_Sans'] font-bold text-[12px]">Map</span>
+</a>
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-fuchsia-500 text-white rounded-full p-3 shadow-[0_4px_0_rgba(0,0,0,0.2)] -translate-y-4 transition-all active:scale-95 transition-transform cubic-bezier(0.34,1.56,0.64,1)" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-['Plus_Jakarta_Sans'] font-bold text-[12px]">Home</span>
+</a>
+<!-- Rank -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-fuchsia-400 active:scale-95 transition-transform cubic-bezier(0.34,1.56,0.64,1)" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-['Plus_Jakarta_Sans'] font-bold text-[12px]">Rank</span>
+</a>
+</nav>
+</body></html>

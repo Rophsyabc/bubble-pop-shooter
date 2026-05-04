@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#ebdcff",
+                    "outline": "#896f82",
+                    "on-tertiary-container": "#f3fffe",
+                    "secondary-fixed": "#75ff68",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f7edff",
+                    "surface": "#fef7ff",
+                    "secondary-container": "#69fd5d",
+                    "error": "#ba1a1a",
+                    "tertiary": "#006767",
+                    "on-surface": "#270058",
+                    "on-background": "#270058",
+                    "background": "#fef7ff",
+                    "on-secondary-fixed": "#002201",
+                    "tertiary-container": "#008282",
+                    "surface-tint": "#ab00a1",
+                    "surface-container-low": "#f9f0ff",
+                    "on-primary-fixed": "#390035",
+                    "inverse-surface": "#3f137d",
+                    "surface-dim": "#e4d2ff",
+                    "primary-container": "#d100c5",
+                    "tertiary-fixed-dim": "#00dddd",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#f0e3ff",
+                    "primary-fixed-dim": "#ffaced",
+                    "surface-bright": "#fef7ff",
+                    "primary-fixed": "#ffd7f2",
+                    "on-primary-container": "#fffbff",
+                    "secondary-fixed-dim": "#4ce346",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#006e0a",
+                    "tertiary-fixed": "#00fbfb",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#004f4f",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#f5eaff",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#ddbed2",
+                    "on-primary-fixed-variant": "#83007b",
+                    "on-secondary-fixed-variant": "#005306",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#a7009d",
+                    "on-secondary-container": "#00730b",
+                    "on-surface-variant": "#564051",
+                    "surface-variant": "#ebdcff",
+                    "on-tertiary-fixed": "#002020",
+                    "inverse-primary": "#ffaced"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "touch-target-min": "48px",
+                    "button-height": "64px",
+                    "element-gap": "16px",
+                    "container-padding": "24px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "label-bold": ["Plus Jakarta Sans"],
+                    "display-xl": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .inner-glow-white {
+            box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.4);
+        }
+        .candy-gradient {
+            background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background overflow-hidden">
+<!-- Gameplay Blurred Background -->
+<div class="fixed inset-0 z-0 blur-md grayscale-[0.2] scale-105 pointer-events-none">
+<div class="relative w-full h-full bg-surface-container">
+<img class="w-full h-full object-cover opacity-60" data-alt="A vibrant, colorful casual puzzle game screen background with floating translucent bubbles, neon geometric shapes, and a soft lavender atmosphere. The scene is celebratory and energetic, featuring a bright light-mode aesthetic with glossy materials and soft depth-of-field effects that complement a fuchsia and purple color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBT2KdeR1ZwrVbkZz00W5AZmv9W3cD5eAtBh1_prNN3FPgKg42T2o75MejbsdaJCfk9Jyk07ZjUaCCvgjQe3Yh9EWDIU6qP3vgwm-SWzPmRUTpHhfv78B-acC9qMN66jP7ppnQDSUjde0IOv1pIeilF1JluJOJydPVveO2Sq9yZYZssbjPY-SHufM6rd8paYYtIcZFCVY6fy0O95tnYXvn7JZw9OFtmSJ2wK8IyXmHUmzC4YaWmZ_O7Gn3mOrnc1PFbjwYn0fkPVyw"/>
+<!-- Simulated Grid Items -->
+<div class="absolute inset-0 grid grid-cols-4 grid-rows-6 gap-4 p-8">
+<div class="bg-fuchsia-400 rounded-full shadow-lg"></div>
+<div class="bg-yellow-300 rounded-full shadow-lg"></div>
+<div class="bg-tertiary-fixed rounded-full shadow-lg"></div>
+<div class="bg-fuchsia-400 rounded-full shadow-lg"></div>
+<div class="bg-secondary-container rounded-full shadow-lg"></div>
+<div class="bg-primary rounded-full shadow-lg"></div>
+</div>
+</div>
+</div>
+<!-- Top App Bar (From JSON) -->
+<header class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center bg-fuchsia-500 dark:bg-fuchsia-900 text-white dark:text-fuchsia-100 rounded-b-[32px] border-b-4 border-fuchsia-700 dark:border-fuchsia-950 shadow-[0_4px_0_rgba(0,0,0,0.2)]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</div>
+<h1 class="font-['Plus_Jakarta_Sans'] font-black uppercase tracking-tighter text-2xl font-black text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.2)]">BUBBLE POP!</h1>
+<div class="flex items-center gap-2 bg-black/20 px-4 py-1 rounded-full">
+<span class="material-symbols-outlined text-yellow-300" data-icon="stars" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-bold">1000</span>
+</div>
+</header>
+<!-- Modal Overlay Container -->
+<div class="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 backdrop-blur-sm p-6">
+<!-- Victory Pop-up Modal -->
+<div class="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-xl border-[8px] border-on-surface shadow-[0_20px_50px_rgba(167,0,157,0.3)] animate-bounce-in overflow-visible">
+<!-- Floating Header Banner -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-[90%] bg-primary py-4 rounded-lg border-b-[6px] border-fuchsia-900 shadow-xl flex justify-center items-center">
+<span class="font-display-xl text-display-xl text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.4)] italic uppercase">VICTORY!</span>
+</div>
+<!-- Content Area -->
+<div class="pt-20 pb-10 px-8 flex flex-col items-center text-center">
+<!-- Stars Section -->
+<div class="flex gap-4 mb-8">
+<div class="relative scale-110">
+<span class="material-symbols-outlined text-7xl text-yellow-400 drop-shadow-[0_4px_0_#ca8a04]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="relative -translate-y-4 scale-150">
+<span class="material-symbols-outlined text-7xl text-yellow-400 drop-shadow-[0_4px_0_#ca8a04]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<div class="absolute inset-0 bg-white/20 rounded-full blur-xl animate-pulse"></div>
+</div>
+<div class="relative scale-110">
+<span class="material-symbols-outlined text-7xl text-yellow-400 drop-shadow-[0_4px_0_#ca8a04]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- Score Container -->
+<div class="w-full bg-surface-container rounded-lg p-6 mb-8 border-b-4 border-surface-container-highest">
+<span class="font-label-bold text-label-bold text-outline uppercase tracking-widest block mb-2">Final Score</span>
+<span class="font-display-xl text-display-xl text-primary drop-shadow-[0_2px_0_white]">12,850</span>
+<div class="mt-4 flex items-center justify-center gap-2">
+<div class="h-4 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full w-4/5 bg-secondary-container candy-gradient shadow-inner relative">
+<div class="absolute top-0 left-0 w-full h-1 bg-white/40"></div>
+</div>
+</div>
+<span class="font-label-bold text-label-bold text-secondary">Level Up!</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="grid grid-cols-2 gap-4 w-full">
+<!-- Replay Button -->
+<button class="group flex flex-col items-center justify-center bg-surface-variant h-button-height rounded-lg border-b-4 border-outline-variant active:border-b-0 active:translate-y-1 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:scale-110 transition-transform" data-icon="replay">replay</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant uppercase">REPLAY</span>
+</button>
+<!-- Continue Button -->
+<button class="group flex flex-col items-center justify-center bg-primary h-button-height rounded-lg border-b-4 border-fuchsia-900 inner-glow-white active:border-b-0 active:translate-y-1 transition-all">
+<span class="material-symbols-outlined text-white group-hover:scale-110 transition-transform" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span class="font-label-bold text-label-bold text-white uppercase">CONTINUE</span>
+</button>
+</div>
+</div>
+<!-- Decorative Elements -->
+<div class="absolute -bottom-4 -left-4 w-12 h-12 bg-yellow-400 rounded-full border-4 border-on-surface shadow-lg"></div>
+<div class="absolute -bottom-8 -right-4 w-16 h-16 bg-tertiary-fixed rounded-full border-4 border-on-surface shadow-lg"></div>
+</div>
+</div>
+<!-- Bottom Nav Bar (From JSON - Filtered/Sub-page Logic: Should be suppressed on transactional screens like Victory popups, but keeping for identity presence if needed by system mandates) -->
+<!-- Applying "Shell Visibility & Relevance" mandate: Suppressing for Victory screen. -->
+<footer class="fixed bottom-8 w-full flex justify-center px-6 pointer-events-none opacity-50 grayscale">
+<div class="flex items-center gap-4 bg-white/20 backdrop-blur-md px-6 py-3 rounded-full border border-white/30">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-white" data-alt="Close-up portrait of a friendly cartoon-style character avatar for a player profile, featuring bright expressive eyes and a cheerful smile. The character is set against a clean, soft purple background with studio lighting that emphasizes a smooth, high-quality 3D render aesthetic consistent with modern casual gaming characters." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiX4rLxST5YV1yW0zoSPk1D1ni2L2hgWGDsfQjPsKEqNLsPnXEVeVAEjfzkt4r075HY7-mxbkLdEB5m1sKyABYcDKWtGNtMugjwDc9qFvE0o5XXSRpdOV5GPocsWt0RkA5zW5DUtTOWV5YDTBC4HXTk8cfpSZXEX9AH4rxu494DUOYsYuVIdS-rzeuucBHDkUUqAB_6ofg4NQGjX0r33L8vYcjfBM6-yQ42EupTKFdiGm679GC4OuG8UkbvVqngyfrlUuYzxhVND8"/>
+<img class="w-8 h-8 rounded-full border-2 border-white" data-alt="Digital avatar of a playful character wearing a bright yellow cap, designed with a sleek skeuomorphic 3D style. The character has a joyful expression and is framed in a circular portrait with high-key lighting, maintaining the colorful and energetic brand identity of a casual mobile game environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeD1tsXgu1DxGRrjDp-79wQwidwjAupKdAgaF49D2Meas7NrU9KQ6ES_gcDPWMtUNv2tz4gmyknseUPbZa4KIWxnUPGyvDoBQa7Tsuc1u8RYQqBKEf8Ncp3XjbsQ7nfvs3o9TFtapmaddaESMgHh8mxaG6DgDa3ljgY8tdXTvnneiWiyRlG2HOeNQTN8YODVPk6lrwxzfSMdC7aABCKj_dN48LeF9-cFhxPGKrz5JS_2H5HCQ0U_PQB2c4MCSpIqjfnl-3JwlnGbA"/>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-primary flex items-center justify-center text-[10px] text-white font-bold">+12</div>
+</div>
+<span class="text-xs font-bold text-on-surface uppercase tracking-tighter">Nearby Challengers</span>
+</div>
+</footer>
+</body></html>

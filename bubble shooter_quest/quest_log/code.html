@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#e4d2ff",
+                      "primary-fixed-dim": "#ffaced",
+                      "on-tertiary-container": "#f3fffe",
+                      "on-primary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed-variant": "#83007b",
+                      "on-primary-fixed": "#390035",
+                      "outline-variant": "#ddbed2",
+                      "on-surface": "#270058",
+                      "secondary-fixed": "#75ff68",
+                      "background": "#fef7ff",
+                      "outline": "#896f82",
+                      "tertiary-container": "#008282",
+                      "secondary": "#006e0a",
+                      "on-tertiary-fixed": "#002020",
+                      "surface-tint": "#ab00a1",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed-dim": "#00dddd",
+                      "surface-container-low": "#f9f0ff",
+                      "secondary-fixed-dim": "#4ce346",
+                      "primary": "#a7009d",
+                      "on-background": "#270058",
+                      "surface-bright": "#fef7ff",
+                      "primary-container": "#d100c5",
+                      "on-tertiary-fixed-variant": "#004f4f",
+                      "surface-variant": "#ebdcff",
+                      "inverse-primary": "#ffaced",
+                      "on-surface-variant": "#564051",
+                      "secondary-container": "#69fd5d",
+                      "primary-fixed": "#ffd7f2",
+                      "on-error": "#ffffff",
+                      "surface-container-highest": "#ebdcff",
+                      "surface": "#fef7ff",
+                      "on-primary-container": "#fffbff",
+                      "error-container": "#ffdad6",
+                      "surface-container": "#f5eaff",
+                      "inverse-on-surface": "#f7edff",
+                      "on-secondary-container": "#00730b",
+                      "surface-container-high": "#f0e3ff",
+                      "on-secondary-fixed": "#002201",
+                      "on-error-container": "#93000a",
+                      "error": "#ba1a1a",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed-variant": "#005306",
+                      "inverse-surface": "#3f137d",
+                      "tertiary": "#006767",
+                      "tertiary-fixed": "#00fbfb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "element-gap": "16px",
+                      "button-height": "64px",
+                      "touch-target-min": "48px",
+                      "container-padding": "24px"
+              },
+              "fontFamily": {
+                      "label-bold": ["Plus Jakarta Sans"],
+                      "display-xl": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                      "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-candy {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%);
+            box-shadow: inset 0 4px 4px rgba(255, 255, 255, 0.6);
+        }
+        .bubble-progress-fill {
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.2),
+                rgba(255, 255, 255, 0.2) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-6 py-4 w-full sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b-4 border-fuchsia-100 dark:border-slate-800 shadow-[0_8px_20px_-4px_rgba(255,16,240,0.3)]">
+<button class="hover:scale-110 transition-transform active:scale-90 flex items-center justify-center">
+<span class="material-symbols-outlined text-fuchsia-600 dark:text-fuchsia-400">arrow_back</span>
+</button>
+<h1 class="font-plus-jakarta text-2xl font-black italic tracking-tight text-fuchsia-600 dark:text-fuchsia-400">Quests</h1>
+<div class="w-10"></div> <!-- Spacer for center alignment -->
+</header>
+<main class="flex-1 overflow-y-auto px-6 pt-6 pb-32 space-y-6">
+<!-- Tab Navigation -->
+<div class="flex bg-surface-container rounded-full p-2 gap-2 shadow-[inset_0_4px_10px_rgba(0,0,0,0.05)]">
+<button class="flex-1 py-3 px-6 rounded-full font-label-bold text-label-bold transition-all bg-primary-container text-on-primary-container shadow-[0_4px_0_0_#83007b] scale-100 active:scale-95">
+                DAILY
+            </button>
+<button class="flex-1 py-3 px-6 rounded-full font-label-bold text-label-bold text-on-surface-variant hover:bg-surface-variant transition-all">
+                EPIC
+            </button>
+</div>
+<!-- Quest List -->
+<div class="space-y-element-gap">
+<!-- Quest Card: Completed -->
+<div class="bg-white rounded-lg p-6 flex flex-col gap-4 relative overflow-hidden shadow-[0_8px_0_0_#f0e3ff] border-2 border-surface-container-high active:scale-95 transition-all">
+<div class="flex items-start justify-between">
+<div class="flex gap-4">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center shadow-[0_4px_0_0_#00730b] relative">
+<span class="material-symbols-outlined text-on-secondary-container text-4xl" data-weight="fill">bubble_chart</span>
+<div class="absolute inset-0 rounded-full glass-candy"></div>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight">Pop 500 Red Bubbles</h3>
+<div class="flex items-center gap-1 text-secondary font-label-bold">
+<span class="material-symbols-outlined text-sm">stars</span>
+<span>REWARD: 250 COINS</span>
+</div>
+</div>
+</div>
+<div class="w-12 h-12">
+<img alt="Reward Icon" class="w-full h-full object-contain drop-shadow-md" data-alt="A glossy, cartoon-style golden coin bag overflowing with sparkling gold coins. The bag is made of a rich purple velvet texture with a golden rope tie. It is rendered in a high-quality 3D style with soft ambient occlusion and vibrant, saturated colors consistent with a casual arcade game aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiLMlTvBV3Rq9Yc7GDhToImmNUls38SoQOx805DnvBXQ1C9sqCTBSJoe_Qh0ARnB03JO8m21-KgOX1RLmONKqgR2Lk_4CAAQclhPv_6rGFYoWRl6kCYWh3SPwdENhA0uSLcwYSrL4jvy1elGL5Eaf2ZdlNz5t_X6HwCekSkQqLz5b2vRqipoBnUTcioD-HxP6FaZ5o6DgjZmoIAKm2gbqt4Mo8N2NfUo9IjOLqqXg82pPQ8HInMMJaWPIL4iCpj8Ao0flB9v_t4cY"/>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between font-label-bold text-on-surface-variant">
+<span>Progress</span>
+<span>500 / 500</span>
+</div>
+<div class="h-6 w-full bg-surface-container rounded-full overflow-hidden border-2 border-surface-dim relative">
+<div class="absolute top-0 left-0 h-full w-full bg-secondary bubble-progress-fill transition-all"></div>
+<div class="absolute inset-0 glass-candy"></div>
+</div>
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-container font-label-bold py-4 rounded-full shadow-[0_4px_0_0_#00730b] relative overflow-hidden active:translate-y-1 active:shadow-none transition-all">
+<span class="relative z-10">CLAIM</span>
+<div class="absolute inset-0 glass-candy"></div>
+</button>
+</div>
+<!-- Quest Card: Active 1 -->
+<div class="bg-white rounded-lg p-6 flex flex-col gap-4 relative overflow-hidden shadow-[0_8px_0_0_#f0e3ff] border-2 border-surface-container-high active:scale-95 transition-all">
+<div class="flex items-start justify-between">
+<div class="flex gap-4">
+<div class="w-16 h-16 rounded-full bg-tertiary-container flex items-center justify-center shadow-[0_4px_0_0_#004f4f] relative">
+<span class="material-symbols-outlined text-white text-4xl" data-weight="fill">local_fire_department</span>
+<div class="absolute inset-0 rounded-full glass-candy"></div>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight">Use 5 Fireballs</h3>
+<div class="flex items-center gap-1 text-tertiary font-label-bold">
+<span class="material-symbols-outlined text-sm">bolt</span>
+<span>REWARD: BOOSTER PACK</span>
+</div>
+</div>
+</div>
+<div class="w-12 h-12">
+<img alt="Reward Icon" class="w-full h-full object-contain drop-shadow-md" data-alt="A glowing, translucent cyan bubble containing a floating lightning bolt icon. The bubble has a thick, glossy highlight and an inner glow effect. The background is a soft violet. The overall visual style is skeuomorphic and tactile, resembling a high-quality physical toy or candy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7b2z9pE4t0o3JCAHP-qMVX4KyModxeBIAeMmDqTzPK7n444n5psNN9aEUUnQcizVTjoSsOWaqftJ_uvGnquqXj2ygBLSs_oqE0ue1PFITuxRxiJEFPSJmxI4YFjsEYoITdN-EJ5U_7NT7i60iS-EX2T6M5F5q1dyYljczdUhUVy8UxLvUX0YHVWpK_XP_40Vn-vraRL_WD3bUOI5CnKP0em_T2D2sU8_inPmgxLh2PQgbA-cbnJekZkGXE04zCmrbuqMTQLBXDUg"/>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between font-label-bold text-on-surface-variant">
+<span>Progress</span>
+<span>2 / 5</span>
+</div>
+<div class="h-6 w-full bg-surface-container rounded-full overflow-hidden border-2 border-surface-dim relative">
+<div class="absolute top-0 left-0 h-full w-[40%] bg-tertiary bubble-progress-fill transition-all"></div>
+<div class="absolute inset-0 glass-candy"></div>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container font-label-bold py-4 rounded-full shadow-[0_4px_0_0_#83007b] relative overflow-hidden active:translate-y-1 active:shadow-none transition-all">
+<span class="relative z-10">GO</span>
+<div class="absolute inset-0 glass-candy"></div>
+</button>
+</div>
+<!-- Quest Card: Active 2 -->
+<div class="bg-white rounded-lg p-6 flex flex-col gap-4 relative overflow-hidden shadow-[0_8px_0_0_#f0e3ff] border-2 border-surface-container-high active:scale-95 transition-all">
+<div class="flex items-start justify-between">
+<div class="flex gap-4">
+<div class="w-16 h-16 rounded-full bg-primary-fixed flex items-center justify-center shadow-[0_4px_0_0_#ab00a1] relative">
+<span class="material-symbols-outlined text-primary text-4xl" data-weight="fill">trophy</span>
+<div class="absolute inset-0 rounded-full glass-candy"></div>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight">Win 3 Levels in a row</h3>
+<div class="flex items-center gap-1 text-primary font-label-bold">
+<span class="material-symbols-outlined text-sm">workspace_premium</span>
+<span>REWARD: 10 GEMS</span>
+</div>
+</div>
+</div>
+<div class="w-12 h-12">
+<img alt="Reward Icon" class="w-full h-full object-contain drop-shadow-md" data-alt="A sparkling, multi-faceted purple gemstone with a high-gloss finish. The gem reflects brilliant light-mode illumination and features intense magenta and violet hues. It is rendered with a 3D tactile feel, sitting against a clean, light-purple background in a celebratory bubble-shooter game theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjNgOhL2VALWT2mTRn0UWSpECYJZ2dDco5iyrmSNRki9FAZ-jU452dUrIWvtwVjq55Kicqg2V2fMrzomROmb72HArLfJJosrZwWXmqkEbYt_Rfl01M0HXlGAUyHdg7ncKpB7EzsjiWcFJ7bKYla2EAggkbqQjqVanNifPkfMJVyoJtrVsX5m2NLeSby3WJ1IupFiaZUpp7_JNTHxLnJLTTiY0GLaimlVMBVKrHspfkH75pgic4TLWybjARgM3R739AfhvVZGFqRxo"/>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between font-label-bold text-on-surface-variant">
+<span>Progress</span>
+<span>0 / 3</span>
+</div>
+<div class="h-6 w-full bg-surface-container rounded-full overflow-hidden border-2 border-surface-dim relative">
+<div class="absolute top-0 left-0 h-full w-[0%] bg-primary bubble-progress-fill transition-all"></div>
+<div class="absolute inset-0 glass-candy"></div>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container font-label-bold py-4 rounded-full shadow-[0_4px_0_0_#83007b] relative overflow-hidden active:translate-y-1 active:shadow-none transition-all">
+<span class="relative z-10">GO</span>
+<div class="absolute inset-0 glass-candy"></div>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-4 h-28 bg-white dark:bg-slate-900 rounded-t-[32px] border-t-4 border-fuchsia-100 dark:border-slate-800 shadow-[0_-10px_25px_-5px_rgba(0,0,0,0.1)]">
+<!-- Play Tab -->
+<a class="flex flex-col items-center justify-center text-slate-400 p-2 hover:bg-fuchsia-50 dark:hover:bg-slate-800 rounded-full active:scale-95 transition-all duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="videogame_asset">videogame_asset</span>
+<span class="font-plus-jakarta text-[11px] font-extrabold uppercase">Play</span>
+</a>
+<!-- Quests Tab (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-fuchsia-500 text-white rounded-full px-4 py-2 shadow-[0_4px_0_0_#c026d3] scale-110 active:scale-95 transition-all duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="assignment" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-plus-jakarta text-[11px] font-extrabold uppercase">Quests</span>
+</a>
+<!-- Shop Tab -->
+<a class="flex flex-col items-center justify-center text-slate-400 p-2 hover:bg-fuchsia-50 dark:hover:bg-slate-800 rounded-full active:scale-95 transition-all duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="font-plus-jakarta text-[11px] font-extrabold uppercase">Shop</span>
+</a>
+<!-- Social Tab -->
+<a class="flex flex-col items-center justify-center text-slate-400 p-2 hover:bg-fuchsia-50 dark:hover:bg-slate-800 rounded-full active:scale-95 transition-all duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-plus-jakarta text-[11px] font-extrabold uppercase">Social</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bubble Pop! - Level Failed</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#f5eaff",
+                        "on-surface-variant": "#564051",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#3f137d",
+                        "primary-fixed-dim": "#ffaced",
+                        "secondary-fixed": "#75ff68",
+                        "outline-variant": "#ddbed2",
+                        "surface-bright": "#fef7ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "outline": "#896f82",
+                        "on-secondary-container": "#00730b",
+                        "surface": "#fef7ff",
+                        "primary-fixed": "#ffd7f2",
+                        "on-surface": "#270058",
+                        "inverse-on-surface": "#f7edff",
+                        "secondary": "#006e0a",
+                        "on-secondary-fixed": "#002201",
+                        "on-primary-container": "#fffbff",
+                        "inverse-primary": "#ffaced",
+                        "surface-tint": "#ab00a1",
+                        "secondary-fixed-dim": "#4ce346",
+                        "primary-container": "#d100c5",
+                        "on-tertiary-fixed-variant": "#004f4f",
+                        "surface-variant": "#ebdcff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#00dddd",
+                        "on-primary-fixed": "#390035",
+                        "tertiary-container": "#008282",
+                        "on-background": "#270058",
+                        "on-tertiary-container": "#f3fffe",
+                        "on-tertiary-fixed": "#002020",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#e4d2ff",
+                        "tertiary": "#006767",
+                        "secondary-container": "#69fd5d",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f9f0ff",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fef7ff",
+                        "tertiary-fixed": "#00fbfb",
+                        "on-primary-fixed-variant": "#83007b",
+                        "primary": "#a7009d",
+                        "on-secondary-fixed-variant": "#005306",
+                        "surface-container-high": "#f0e3ff",
+                        "surface-container-highest": "#ebdcff",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "element-gap": "16px",
+                        "unit": "8px",
+                        "touch-target-min": "48px",
+                        "container-padding": "24px",
+                        "button-height": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-bold": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                        "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-candy {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%);
+            box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.6), inset 0 -4px 0 rgba(0, 0, 0, 0.2);
+        }
+        .bubbly-bg {
+            background: radial-gradient(circle at 20% 20%, #fef7ff 0%, #f5eaff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .bubble-decoration {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(209, 0, 197, 0.05);
+            filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background min-h-screen flex flex-col items-center justify-center p-container-padding bubbly-bg">
+<!-- Decorative Bubbles -->
+<div class="bubble-decoration w-64 h-64 -top-20 -left-20"></div>
+<div class="bubble-decoration w-80 h-80 -bottom-32 -right-10"></div>
+<div class="bubble-decoration w-40 h-40 top-1/2 left-10"></div>
+<!-- Top App Bar (Shell Navigation) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b-4 border-slate-900 dark:border-slate-100 shadow-[0_4px_0_0_rgba(0,0,0,0.1)]">
+<button class="text-pink-500 dark:text-pink-400 hover:scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<h1 class="font-['Plus_Jakarta_Sans'] font-black tracking-tight uppercase text-2xl italic text-pink-600 dark:text-pink-400 drop-shadow-[0_2px_0_rgba(0,0,0,1)]">Bubble Pop!</h1>
+<button class="text-pink-500 dark:text-pink-400 hover:scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">toll</span>
+</button>
+</header>
+<!-- Main Failure Card -->
+<main class="relative z-10 w-full max-w-md mt-16 flex flex-col items-center">
+<!-- Modal Container with "Inflating" feel -->
+<div class="w-full bg-white border-[8px] border-on-surface-variant rounded-xl shadow-[0_12px_0_0_rgba(86,64,81,0.2)] overflow-visible">
+<!-- Floating Header -->
+<div class="relative -mt-10 mb-6 flex justify-center">
+<div class="bg-primary-container px-12 py-4 rounded-full border-4 border-on-surface-variant shadow-[0_6px_0_0_rgba(86,64,81,0.3)]">
+<h2 class="text-display-xl font-display-xl text-white drop-shadow-[0_4px_2px_rgba(0,0,0,0.3)] uppercase italic">OH NO!</h2>
+</div>
+</div>
+<!-- Content Area -->
+<div class="px-container-padding pb-container-padding flex flex-col items-center text-center space-y-6">
+<div class="space-y-1">
+<p class="text-headline-md font-headline-md text-primary uppercase tracking-widest">Level 42</p>
+<div class="bg-surface-container px-6 py-2 rounded-full border-2 border-outline-variant">
+<span class="text-on-surface-variant font-label-bold uppercase">Final Score: </span>
+<span class="text-primary font-black text-xl">12,450</span>
+</div>
+</div>
+<!-- Progress Visual -->
+<div class="w-full space-y-4">
+<p class="text-on-surface-variant font-body-lg">So close!</p>
+<div class="relative w-full h-12 bg-surface-dim rounded-full border-4 border-on-surface-variant overflow-hidden p-1 shadow-inner">
+<!-- Progress Fill with Bubble Texture -->
+<div class="h-full w-[85%] bg-gradient-to-r from-primary to-primary-container rounded-full relative overflow-hidden">
+<div class="absolute inset-0 opacity-30 flex items-center justify-around">
+<div class="w-4 h-4 bg-white rounded-full"></div>
+<div class="w-6 h-6 bg-white rounded-full"></div>
+<div class="w-2 h-2 bg-white rounded-full"></div>
+<div class="w-5 h-5 bg-white rounded-full"></div>
+</div>
+<div class="absolute inset-0 glass-candy"></div>
+</div>
+</div>
+<div class="flex items-center justify-center gap-2 text-primary font-black">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bubble_chart</span>
+<span class="text-headline-md">12 Bubbles left</span>
+</div>
+</div>
+<!-- Hero Character/Asset Image -->
+<div class="w-48 h-48 relative">
+<img alt="Disappointed but cute bubble character" class="w-full h-full object-contain" data-alt="A cute, round, anthropomorphic bubble character with large expressive eyes and a tiny pout, looking slightly disappointed but still charmingly stylized. The character is rendered in a high-gloss, 3D skeuomorphic style with soft pink and lavender highlights. It sits against a clean white studio background with soft purple ambient occlusion shadows. The lighting is bright and cheerful, maintaining a high-contrast joyful aesthetic despite the level failure context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAW-e0CgELsRCYtpGwdwT8ReR14sp2VOnCRlU-Y_pzWJ5Zu4nkEw-ixdMb_lQrtsx7NUWInWnlIncRa1makrYw7Q70uB6vg6GNO5ghRTOqUewC1hV4ms8hZB7t9Ktd70E8ipNcsQUuhlUpnE8UT7FSWaShKA8Mt1dtz45QAZcoSdjp07SL0V3D3M8iCY-ep0A7RVMhZ2gQyCNR6FK4c17S29mb77_CqRy1ad5_W2pkcqmDuSye40GwKyCvXiCVEwzlWTASUeWpV-Q"/>
+</div>
+<!-- Main CTA -->
+<button class="w-full h-button-height bg-gradient-to-b from-secondary-container to-secondary rounded-lg border-b-[6px] border-on-secondary-fixed-variant flex items-center justify-center transition-all hover:scale-105 active:scale-95 active:translate-y-1 active:border-b-0 shadow-lg relative group overflow-hidden">
+<div class="absolute inset-0 glass-candy opacity-80 group-hover:opacity-100 transition-opacity"></div>
+<span class="relative z-10 text-white font-headline-lg uppercase drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]">Try Again</span>
+</button>
+<!-- Secondary Actions -->
+<div class="w-full flex flex-col gap-4">
+<button class="w-full py-4 bg-surface-bright border-4 border-on-surface-variant rounded-lg flex items-center justify-center gap-3 hover:bg-surface-container transition-colors shadow-[0_4px_0_0_rgba(86,64,81,0.1)] active:translate-y-1 active:shadow-none">
+<div class="bg-tertiary-fixed-dim p-1 rounded-full border-2 border-on-tertiary-fixed shadow-sm">
+<span class="material-symbols-outlined text-on-tertiary-fixed" style="font-variation-settings: 'FILL' 1;">toll</span>
+</div>
+<span class="text-on-surface font-label-bold uppercase">Get 5 More Moves (20)</span>
+</button>
+<button class="flex items-center justify-center gap-2 text-on-surface-variant font-label-bold uppercase hover:text-primary transition-colors py-2">
+<span class="material-symbols-outlined">map</span>
+                        Back to Map
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Shell Navigation) -->
+<nav class="fixed bottom-6 left-0 w-full z-50 flex justify-around items-center px-8">
+<div class="bg-white dark:bg-slate-900 fixed bottom-6 left-6 right-6 h-16 rounded-full border-4 border-slate-900 dark:border-slate-100 shadow-[0_8px_0_0_rgba(0,0,0,0.2)] flex justify-around items-center px-4">
+<!-- Map Tab -->
+<a class="flex flex-col items-center justify-center bg-pink-500 text-white rounded-full w-16 h-16 -mt-8 shadow-[0_4px_0_0_rgba(0,0,0,0.3)] ring-4 ring-slate-900 hover:scale-110 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-black uppercase">Map</span>
+</a>
+<!-- Shop Tab -->
+<a class="flex flex-col items-center justify-center text-slate-600 dark:text-slate-400 p-2 hover:bg-pink-100 dark:hover:bg-slate-800 rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">storefront</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-black uppercase">Shop</span>
+</a>
+<!-- Events Tab -->
+<a class="flex flex-col items-center justify-center text-slate-600 dark:text-slate-400 p-2 hover:bg-pink-100 dark:hover:bg-slate-800 rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">celebration</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-black uppercase">Events</span>
+</a>
+<!-- Profile Tab -->
+<a class="flex flex-col items-center justify-center text-slate-600 dark:text-slate-400 p-2 hover:bg-pink-100 dark:hover:bg-slate-800 rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-black uppercase">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Additional Decorative Floating Elements -->
+<div class="fixed top-24 right-8 w-12 h-12 bg-primary-fixed-dim rounded-full border-4 border-on-surface-variant shadow-lg animate-bounce hidden md:block">
+<div class="absolute inset-0 glass-candy opacity-60"></div>
+</div>
+<div class="fixed bottom-32 left-12 w-16 h-16 bg-secondary-fixed rounded-full border-4 border-on-surface-variant shadow-lg animate-pulse hidden md:block">
+<div class="absolute inset-0 glass-candy opacity-60"></div>
+</div>
+</body></html>

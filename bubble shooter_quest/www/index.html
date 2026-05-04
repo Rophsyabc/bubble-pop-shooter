@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<title>Bubble Pop! – Match & Pop Shooter</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- SCREEN: MAIN MENU -->
+<div id="screen-menu" class="screen active">
+  <div class="bg-bubbles">
+    <div class="bg-bubble" style="width:120px;height:120px;top:8%;left:10%;background:radial-gradient(circle at 30% 30%,#ffd7f2,#a7009d);animation-delay:0s"></div>
+    <div class="bg-bubble" style="width:80px;height:80px;top:55%;right:8%;background:radial-gradient(circle at 30% 30%,#00fbfb,#006767);animation-delay:1.2s"></div>
+    <div class="bg-bubble" style="width:60px;height:60px;bottom:25%;left:5%;background:radial-gradient(circle at 30% 30%,#75ff68,#006e0a);animation-delay:2.1s"></div>
+    <div class="bg-bubble" style="width:50px;height:50px;top:35%;right:20%;background:radial-gradient(circle at 30% 30%,#ffd7f2,#d100c5);animation-delay:0.7s"></div>
+  </div>
+  <header class="top-bar">
+    <button class="icon-btn" onclick="showScreen('screen-settings')"><span class="mso">settings</span></button>
+    <h1 class="game-title">BUBBLE POP!</h1>
+    <div class="coin-badge"><span class="mso filled gold">monetization_on</span><span id="menu-coins">1000</span></div>
+  </header>
+  <main class="menu-main">
+    <div class="hero-bubble-wrap">
+      <div class="hero-glow"></div>
+      <div class="hero-bubble">
+        <div class="bubble-shine"></div>
+        <div class="bubble-clusters">
+          <div class="mini-b" style="background:radial-gradient(circle at 30% 30%,#ffd7f2,#a7009d);top:20%;left:15%"></div>
+          <div class="mini-b" style="background:radial-gradient(circle at 30% 30%,#75ff68,#006e0a);top:30%;right:10%"></div>
+          <div class="mini-b" style="background:radial-gradient(circle at 30% 30%,#00fbfb,#006767);bottom:25%;left:20%"></div>
+          <div class="mini-b" style="background:radial-gradient(circle at 30% 30%,#ffd7a0,#d16000);bottom:20%;right:25%"></div>
+        </div>
+        <span class="mso hero-icon" style="font-variation-settings:'FILL' 1;">sports_esports</span>
+      </div>
+    </div>
+    <div class="menu-actions">
+      <button class="btn-play btn-3d purple" onclick="showScreen('screen-map')"><span class="btn-shine"></span>START JOURNEY <span class="mso">rocket_launch</span></button>
+      <div class="row-btns">
+        <button class="btn-icon-3d teal" onclick="showScreen('screen-shop')"><span class="mso">shopping_bag</span></button>
+        <button class="btn-icon-3d green" onclick="showScreen('screen-leaderboard')"><span class="mso">leaderboard</span></button>
+        <button class="btn-icon-3d purple" onclick="showScreen('screen-profile')"><span class="mso">person</span></button>
+      </div>
+      
+      <div class="daily-card" onclick="openSpin()">
+        <div class="daily-icon"><span class="mso">auto_awesome</span></div>
+        <div style="flex:1">
+          <div class="daily-title">Daily Rewards</div>
+          <div class="daily-sub">Spin to win prizes!</div>
+        </div>
+        <span class="mso" style="color:#a7009d">arrow_forward_ios</span>
+      </div>
+    </div>
+  </main>
+  <nav class="bottom-nav">
+    <a class="nav-item" onclick="showScreen('screen-shop')"><span class="mso">shopping_bag</span><span>Shop</span></a>
+    <a class="nav-item active" onclick="showScreen('screen-map')"><span class="mso filled">map</span><span>Map</span></a>
+    <a class="nav-item nav-home active-home"><span class="mso filled">home</span><span>Home</span></a>
+    <a class="nav-item" onclick="showScreen('screen-leaderboard')"><span class="mso">leaderboard</span><span>Rank</span></a>
+  </nav>
+</div>
+
+<!-- SCREEN: LEVEL MAP -->
+<div id="screen-map" class="screen">
+  <header class="top-bar">
+    <button class="icon-btn" onclick="showScreen('screen-menu')"><span class="mso">arrow_back</span></button>
+    <h1 class="game-title">BUBBLE POP!</h1>
+    <div class="coin-badge"><span class="mso filled gold">monetization_on</span><span id="map-coins">1000</span></div>
+  </header>
+  <main class="map-main">
+    <div class="region-label fuchsia"><span class="mso filled">icecream</span> CANDY LAND</div>
+    <div class="level-path" id="level-path"></div>
+    <div class="region-locked">
+      <span class="mso" style="font-size:48px;color:#006767">lock</span>
+      <h3>Cloud City</h3>
+      <p>Reach Level 10 to unlock!</p>
+    </div>
+  </main>
+  <nav class="bottom-nav">
+    <a class="nav-item" onclick="showScreen('screen-shop')"><span class="mso">shopping_bag</span><span>Shop</span></a>
+    <a class="nav-item active-home"><span class="mso filled">map</span><span>Map</span></a>
+    <a class="nav-item" onclick="showScreen('screen-menu')"><span class="mso">home</span><span>Home</span></a>
+    <a class="nav-item" onclick="showScreen('screen-leaderboard')"><span class="mso">leaderboard</span><span>Rank</span></a>
+  </nav>
+</div>
+
+<!-- SCREEN: GAMEPLAY -->
+<div id="screen-game" class="screen">
+  <header class="top-bar game-bar">
+    <button class="icon-btn" onclick="pauseGame()"><span class="mso filled">pause</span></button>
+    <div class="game-stats">
+      <div class="stat-box"><span class="stat-label">MOVES</span><span class="stat-val" id="moves-display">20</span></div>
+      <div class="score-bar-wrap">
+        <div class="score-bar-track"><div class="score-bar-fill" id="score-bar"></div></div>
+        <div class="score-bar-labels"><span id="score-display">0</span><span id="score-target">10,000</span></div>
+      </div>
+      <div class="stat-box"><span class="stat-label">LVL</span><span class="stat-val" id="level-display">1</span></div>
+    </div>
+    <div class="coin-badge"><span class="mso filled gold">monetization_on</span><span id="game-coins">1000</span></div>
+  </header>
+  <div class="game-area">
+    <canvas id="game-canvas"></canvas>
+    <div class="powerup-bar">
+      <button class="powerup-btn amber" onclick="activatePowerup('bomb')" id="btn-bomb" title="Bomb"><span class="mso filled">explosion</span><span class="pu-count" id="cnt-bomb">3</span></button>
+      <button class="powerup-btn blue" onclick="activatePowerup('aim')" id="btn-aim" title="Extended Aim"><span class="mso">gesture</span><span class="pu-count" id="cnt-aim">3</span></button>
+      <button class="powerup-btn rainbow" onclick="activatePowerup('rainbow')" id="btn-rainbow" title="Rainbow Bubble"><span class="mso filled">brightness_7</span><span class="pu-count" id="cnt-rainbow">2</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: LEVEL VICTORY -->
+<div id="screen-victory" class="screen">
+  <header class="top-bar" style="background:linear-gradient(135deg,#a7009d,#006767)">
+    <div></div>
+    <h1 class="game-title">BUBBLE POP!</h1>
+    <div></div>
+  </header>
+  <main class="victory-main">
+    <div class="confetti-container" id="confetti"></div>
+    <h2 class="victory-title">VICTORY!</h2>
+    <p class="victory-sub" id="victory-level">Level 1 Cleared</p>
+    <div class="star-row" id="star-row">
+      <div class="star-bubble rotate-left"><span class="mso filled gold" style="font-size:32px">star</span></div>
+      <div class="star-bubble center"><span class="mso filled gold" style="font-size:40px">star</span></div>
+      <div class="star-bubble rotate-right"><span class="mso filled gold" style="font-size:32px">star</span></div>
+    </div>
+    <div class="score-card">
+      <div class="score-row primary"><span>Score</span><span id="final-score">0</span></div>
+      <div class="score-row"><span>High Score</span><span id="high-score-display">0</span></div>
+      <div class="score-row"><span>Coins Earned</span><span id="coins-earned">+50</span></div>
+    </div>
+    <div class="victory-actions">
+      <button class="btn-play btn-3d purple" onclick="nextLevel()"><span class="btn-shine"></span>NEXT LEVEL <span class="mso">arrow_forward_ios</span></button>
+      <div class="row-btns">
+        <button class="btn-icon-3d teal" onclick="replayLevel()"><span class="mso">replay</span></button>
+        <button class="btn-icon-3d green" onclick="showScreen('screen-map')"><span class="mso">map</span></button>
+        <button class="btn-icon-3d" onclick="showScreen('screen-menu')"><span class="mso">home</span></button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- SCREEN: LEVEL FAILED -->
+<div id="screen-failed" class="screen">
+  <header class="top-bar" style="background:linear-gradient(135deg,#ba1a1a,#a7009d)">
+    <div></div>
+    <h1 class="game-title">BUBBLE POP!</h1>
+    <div></div>
+  </header>
+  <main class="failed-main">
+    <div class="failed-icon"><span class="mso" style="font-size:80px;color:#ba1a1a">sentiment_dissatisfied</span></div>
+    <h2 class="failed-title">OUT OF MOVES!</h2>
+    <p class="failed-sub" id="failed-level">Level 1</p>
+    <div class="score-card">
+      <div class="score-row primary"><span>Score</span><span id="failed-score">0</span></div>
+      <div class="score-row"><span>Target</span><span id="failed-target">10,000</span></div>
+    </div>
+    <div class="failed-extra">
+      <p>Out of coins? Watch an ad to continue!</p>
+      <button class="btn-play btn-3d green" onclick="AdManager.showRewarded('revive')" style="margin-top:8px; height:52px;">
+        <span class="mso">play_circle</span> WATCH AD (+5 MOVES)
+      </button>
+      <div style="height:1px; background:#f5eaff; margin:12px 0; width:100%"></div>
+      <p>Continue with <span class="mso filled gold" style="vertical-align:middle">monetization_on</span> 200 coins?</p>
+      <button class="btn-play btn-3d amber" onclick="continuePlaying()" id="btn-continue" style="height:48px; font-size:15px;"><span class="btn-shine"></span><span class="mso filled gold">monetization_on</span> 200 COINS (+5)</button>
+    </div>
+    <div class="victory-actions">
+      <button class="btn-play btn-3d purple" onclick="replayLevel()"><span class="btn-shine"></span><span class="mso">replay</span> Try Again</button>
+      <button class="btn-play btn-3d" onclick="showScreen('screen-map')" style="background:#564051;box-shadow:0 6px 0 #2d1f29"><span class="btn-shine"></span><span class="mso">map</span> Map</button>
+    </div>
+  </main>
+</div>
+
+<!-- SCREEN: SHOP -->
+<div id="screen-shop" class="screen">
+  <header class="top-bar" style="background:linear-gradient(135deg,#d100c5,#a7009d)">
+    <button class="icon-btn" onclick="showScreen('screen-menu')"><span class="mso">arrow_back</span></button>
+    <h1 class="game-title">POWER-UP SHOP</h1>
+    <div class="coin-badge"><span class="mso filled gold">monetization_on</span><span id="shop-coins">1000</span></div>
+  </header>
+  <main class="shop-main">
+    <div class="shop-grid">
+      <div class="shop-item" onclick="buyItem('rainbow',500)">
+        <div class="shop-badge hot">HOT</div>
+        <div class="shop-icon rainbow-grad"><div class="bubble-shine"></div><span class="mso filled" style="font-size:40px;color:white">brightness_7</span></div>
+        <h3>Rainbow Bubble</h3><p>Matches any color!</p>
+        <button class="shop-btn"><span class="mso filled gold">monetization_on</span> 500</button>
+      </div>
+      <div class="shop-item" onclick="buyItem('fireball',750)">
+        <div class="shop-icon fire-grad"><div class="bubble-shine"></div><span class="mso filled" style="font-size:40px;color:white">local_fire_department</span></div>
+        <h3>Fireball</h3><p>Explodes a large area!</p>
+        <button class="shop-btn"><span class="mso filled gold">monetization_on</span> 750</button>
+      </div>
+      <div class="shop-item" onclick="buyItem('moves',300)">
+        <div class="shop-icon green-grad"><div class="bubble-shine"></div><span style="font-size:28px;font-weight:900;color:white">+5</span></div>
+        <h3>Extra Moves</h3><p>Get 5 more moves.</p>
+        <button class="shop-btn"><span class="mso filled gold">monetization_on</span> 300</button>
+      </div>
+      <div class="shop-item" onclick="buyItem('aim',200)">
+        <div class="shop-icon blue-grad"><div class="bubble-shine"></div><span class="mso" style="font-size:40px;color:white">gesture</span></div>
+        <h3>Aim Guide</h3><p>Longer aiming line.</p>
+        <button class="shop-btn"><span class="mso filled gold">monetization_on</span> 200</button>
+      </div>
+    </div>
+    <div class="mega-pack">
+      <div><h4>Mega Pack</h4><p>All Power-Ups + 1,000 Coins</p></div>
+      <button class="btn-gold" onclick="buyItem('mega',499)">$4.99</button>
+    </div>
+  </main>
+  <nav class="bottom-nav">
+    <a class="nav-item active-home"><span class="mso filled">shopping_bag</span><span>Shop</span></a>
+    <a class="nav-item" onclick="showScreen('screen-map')"><span class="mso">map</span><span>Map</span></a>
+    <a class="nav-item" onclick="showScreen('screen-menu')"><span class="mso">home</span><span>Home</span></a>
+    <a class="nav-item" onclick="showScreen('screen-leaderboard')"><span class="mso">leaderboard</span><span>Rank</span></a>
+  </nav>
+</div>
+
+<!-- SCREEN: LEADERBOARD -->
+<div id="screen-leaderboard" class="screen">
+  <header class="top-bar" style="background:linear-gradient(135deg,#a7009d,#3f137d)">
+    <button class="icon-btn" onclick="showScreen('screen-menu')"><span class="mso">arrow_back</span></button>
+    <h1 class="game-title">LEADERBOARD</h1>
+    <div class="coin-badge"><span class="mso filled gold">emoji_events</span></div>
+  </header>
+  <main class="lb-main">
+    <div class="lb-tabs">
+      <button class="lb-tab active" onclick="switchTab(this,'friends')">Friends</button>
+      <button class="lb-tab" onclick="switchTab(this,'global')">Global</button>
+      <button class="lb-tab" onclick="switchTab(this,'weekly')">Weekly</button>
+    </div>
+    <div class="lb-podium">
+      <div class="podium-item second"><div class="podium-avatar" style="background:linear-gradient(135deg,#c0c0c0,#808080)">🦊</div><div class="podium-name">FoxPop</div><div class="podium-score">42,100</div><div class="podium-bar" style="height:60px;background:#c0c0c0"></div></div>
+      <div class="podium-item first"><div class="podium-crown">👑</div><div class="podium-avatar" style="background:linear-gradient(135deg,#ffd700,#ff8c00)">🦄</div><div class="podium-name">StarPop</div><div class="podium-score">98,450</div><div class="podium-bar" style="height:90px;background:#ffd700"></div></div>
+      <div class="podium-item third"><div class="podium-avatar" style="background:linear-gradient(135deg,#cd7f32,#8b4513)">🐸</div><div class="podium-name">BubbleGuru</div><div class="podium-score">38,900</div><div class="podium-bar" style="height:40px;background:#cd7f32"></div></div>
+    </div>
+    <div class="lb-list" id="lb-list"></div>
+    <div class="lb-player-row">
+      <span class="lb-rank">#7</span>
+      <div class="lb-avatar" style="background:linear-gradient(135deg,#a7009d,#3f137d)">😊</div>
+      <span class="lb-name">You</span>
+      <span class="lb-score" id="player-lb-score">0</span>
+    </div>
+  </main>
+</div>
+
+<!-- SCREEN: SETTINGS -->
+<div id="screen-settings" class="screen">
+  <header class="top-bar">
+    <button class="icon-btn" onclick="showScreen('screen-menu')"><span class="mso">arrow_back</span></button>
+    <h1 class="game-title">SETTINGS</h1>
+    <div></div>
+  </header>
+  <main class="settings-main">
+    <div class="settings-card">
+      <h3>Sound & Music</h3>
+      <div class="setting-row"><span>Sound Effects</span><label class="toggle"><input type="checkbox" id="sfx-toggle" checked onchange="toggleSetting('sfx',this.checked)"><span class="toggle-slider"></span></label></div>
+      <div class="setting-row"><span>Music</span><label class="toggle"><input type="checkbox" id="music-toggle" checked onchange="toggleSetting('music',this.checked)"><span class="toggle-slider"></span></label></div>
+      <div class="setting-row"><span>Vibration</span><label class="toggle"><input type="checkbox" id="vibe-toggle" checked onchange="toggleSetting('vibe',this.checked)"><span class="toggle-slider"></span></label></div>
+    </div>
+    <div class="settings-card">
+      <h3>Gameplay</h3>
+      <div class="setting-row"><span>Show Aim Guide</span><label class="toggle"><input type="checkbox" id="aim-toggle" checked onchange="toggleSetting('aimGuide',this.checked)"><span class="toggle-slider"></span></label></div>
+      <div class="setting-row"><span>Animations</span><label class="toggle"><input type="checkbox" id="anim-toggle" checked onchange="toggleSetting('anim',this.checked)"><span class="toggle-slider"></span></label></div>
+    </div>
+    <div class="settings-card">
+      <h3>Account</h3>
+      <button class="settings-btn">Connect Google Play</button>
+      <button class="settings-btn">Restore Purchases</button>
+      <button class="settings-btn danger" onclick="resetGame()">Reset Progress</button>
+    </div>
+    <p class="version-txt">Bubble Pop! v1.0.0</p>
+  </main>
+</div>
+
+<!-- SCREEN: PROFILE -->
+<div id="screen-profile" class="screen">
+  <header class="top-bar" style="background:linear-gradient(135deg,#a7009d,#3f137d)">
+    <button class="icon-btn" onclick="showScreen('screen-menu')"><span class="mso">arrow_back</span></button>
+    <h1 class="game-title">PROFILE</h1>
+    <div class="coin-badge"><span class="mso filled gold">monetization_on</span><span id="profile-coins">1000</span></div>
+  </header>
+  <main class="profile-main">
+    <div class="profile-hero">
+      <div class="profile-avatar">😊<div class="profile-lv">LV.<span id="profile-lv">1</span></div></div>
+      <h2 id="profile-name">BubblePopper</h2>
+      <p>Candy Land Explorer</p>
+    </div>
+    <div class="profile-stats-grid">
+      <div class="pstat"><span class="pstat-val" id="pstat-levels">0</span><span class="pstat-lbl">Levels Cleared</span></div>
+      <div class="pstat"><span class="pstat-val" id="pstat-score">0</span><span class="pstat-lbl">Best Score</span></div>
+      <div class="pstat"><span class="pstat-val" id="pstat-stars">0</span><span class="pstat-lbl">Stars Earned</span></div>
+      <div class="pstat"><span class="pstat-val" id="pstat-bubbles">0</span><span class="pstat-lbl">Bubbles Popped</span></div>
+    </div>
+    <div class="achievements">
+      <h3>Achievements</h3>
+      <div class="ach-row"><div class="ach-icon" style="background:#ffd700">⭐</div><div><b>First Pop!</b><p>Complete your first level</p></div><span class="mso filled" style="color:#ffd700">check_circle</span></div>
+      <div class="ach-row locked"><div class="ach-icon" style="background:#ccc">🔥</div><div><b>On Fire!</b><p>Pop 500 bubbles total</p></div><span class="mso">lock</span></div>
+      <div class="ach-row locked"><div class="ach-icon" style="background:#ccc">🏆</div><div><b>Champion</b><p>Reach the leaderboard top 10</p></div><span class="mso">lock</span></div>
+    </div>
+  </main>
+</div>
+
+<!-- PAUSE MODAL -->
+<div id="pause-modal" class="modal-overlay" style="display:none">
+  <div class="modal-box">
+    <h2 class="modal-title">PAUSED</h2>
+    <button class="btn-play btn-3d green" onclick="resumeGame()"><span class="btn-shine"></span><span class="mso">play_arrow</span> Resume</button>
+    <button class="btn-play btn-3d" onclick="replayLevel()" style="background:#006767;box-shadow:0 6px 0 #004f4f;margin-top:12px"><span class="btn-shine"></span><span class="mso">replay</span> Restart</button>
+    <button class="btn-play btn-3d" onclick="showScreen('screen-map')" style="background:#564051;box-shadow:0 6px 0 #2d1f29;margin-top:12px"><span class="btn-shine"></span><span class="mso">map</span> Quit to Map</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<!-- MODAL: DAILY SPIN -->
+<div id="spin-modal" class="modal-overlay" style="display:none">
+  <div class="modal-box" style="background: linear-gradient(135deg, #a7009d, #3f137d); color: white; border: 4px solid #ffd700;">
+    <h2 class="modal-title" style="color: #ffd700;">DAILY SPIN!</h2>
+    <p>Win amazing prizes every day!</p>
+    <div id="wheel-container" style="position:relative; width:220px; height:220px; margin: 20px auto; border-radius: 50%; border: 8px solid #ffd700; background: conic-gradient(#f59e0b 0deg 60deg, #ef4444 60deg 120deg, #a7009d 120deg 180deg, #3b82f6 180deg 240deg, #22c55e 240deg 300deg, #ffd700 300deg 360deg); transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1);">
+      <div id="wheel-pointer" style="position:absolute; top:-20px; left:50%; transform:translateX(-50%); width:30px; height:40px; background:#ffd700; clip-path: polygon(50% 100%, 0 0, 100% 0); z-index:10;"></div>
+    </div>
+    <button class="btn-play btn-3d amber" id="btn-spin" onclick="spinWheel()">SPIN NOW!</button>
+    <button class="btn-icon-3d" onclick="closeSpin()" style="margin-top:10px; width:100%; border-radius:12px; font-size:14px; height:40px;">MAYBE LATER</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

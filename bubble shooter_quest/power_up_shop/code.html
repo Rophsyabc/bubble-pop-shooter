@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bubble Pop! Power-Up Shop</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#a7009d",
+                    "on-tertiary-fixed": "#002020",
+                    "on-primary-fixed-variant": "#83007b",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#ab00a1",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#fffbff",
+                    "background": "#fef7ff",
+                    "on-secondary-container": "#00730b",
+                    "tertiary-fixed": "#00fbfb",
+                    "error": "#ba1a1a",
+                    "secondary": "#006e0a",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#ebdcff",
+                    "secondary-fixed": "#75ff68",
+                    "on-tertiary-container": "#f3fffe",
+                    "tertiary-fixed-dim": "#00dddd",
+                    "tertiary-container": "#008282",
+                    "on-primary-fixed": "#390035",
+                    "secondary-fixed-dim": "#4ce346",
+                    "primary-fixed-dim": "#ffaced",
+                    "surface-container-high": "#f0e3ff",
+                    "on-surface": "#270058",
+                    "on-background": "#270058",
+                    "outline": "#896f82",
+                    "inverse-on-surface": "#f7edff",
+                    "inverse-primary": "#ffaced",
+                    "surface-container-highest": "#ebdcff",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#fef7ff",
+                    "primary-fixed": "#ffd7f2",
+                    "on-secondary-fixed": "#002201",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#564051",
+                    "surface-dim": "#e4d2ff",
+                    "on-secondary-fixed-variant": "#005306",
+                    "surface": "#fef7ff",
+                    "primary-container": "#d100c5",
+                    "secondary-container": "#69fd5d",
+                    "on-tertiary-fixed-variant": "#004f4f",
+                    "inverse-surface": "#3f137d",
+                    "tertiary": "#006767",
+                    "outline-variant": "#ddbed2",
+                    "surface-container": "#f5eaff",
+                    "surface-container-low": "#f9f0ff",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "touch-target-min": "48px",
+                    "unit": "8px",
+                    "button-height": "64px",
+                    "element-gap": "16px",
+                    "container-padding": "24px"
+            },
+            "fontFamily": {
+                    "display-xl": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-bold": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "800"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .candy-shadow {
+            box-shadow: 0 8px 0 0 rgba(0, 0, 0, 0.1), inset 0 4px 0 0 rgba(255, 255, 255, 0.4);
+        }
+        .inner-glow {
+            box-shadow: inset 0 4px 12px rgba(255, 255, 255, 0.6);
+        }
+        .bottom-bevel {
+            border-bottom: 4px solid rgba(0, 0, 0, 0.2);
+        }
+        .bubble-gradient {
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 60%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-pink-500 dark:bg-pink-700 text-white font-['Plus_Jakarta_Sans'] font-black tracking-tight fixed top-0 w-full rounded-b-[32px] border-b-4 border-pink-700 dark:border-pink-900 shadow-[0_8px_0_0_rgba(255,16,240,0.2)] z-50 flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-3 hover:scale-105 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-white" data-icon="grid_view">grid_view</span>
+<h1 class="text-2xl italic font-black text-white drop-shadow-[0_2px_0_rgba(0,0,0,0.3)]">Bubble Pop!</h1>
+</div>
+<div class="flex items-center bg-primary-container px-4 py-2 rounded-full border-b-4 border-pink-900 shadow-lg hover:scale-105 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-yellow-300 mr-2" data-icon="monetization_on" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+<span class="text-white font-bold">1,250</span>
+</div>
+</header>
+<main class="pt-28 px-6 max-w-2xl mx-auto">
+<!-- Shop Banner -->
+<section class="mb-8 relative rounded-xl overflow-hidden shadow-xl border-4 border-white">
+<img alt="Power-Up Shop" class="w-full h-40 object-cover" data-alt="A vibrant and playful game banner featuring a 3D rendered scene of translucent, glowing bubbles in pink, purple, and yellow. The lighting is bright and cheerful with high-gloss finishes and soft inner highlights, creating a tactile and squishy skeuomorphic feel. The background is a soft lavender gradient, matching the 'Bubble Pop!' casual game aesthetic with a joyful and energetic atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKlDubaMUH9E9_xHCRcB34ARPsYVBSMmA6C2VbdW4xtYBAiTO4x590R9aFh1odu-4PX55srDD6KyKfzrtYGwQG8SD9LAyIW99_2zTbnnWQBs1ptSA4Atsjbb-VFFDpIjovHSsEboGyPzz9cj-hVtTY7iLgA21EPPFAWnZ19J2oz9LGvHmrjJIFqVar9oRv4Kbdw-sXFvB588mJqC_JPDEDQfxOibgen9hvGkbKdlUcWGxnVAZelb-jTSlV0RWzc1HxDkro_HhQfJE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex flex-col justify-end p-6">
+<h2 class="font-display-xl text-white text-3xl mb-1 drop-shadow-md">Power-Up Shop</h2>
+<p class="text-white/90 font-body-md font-bold uppercase tracking-widest text-xs">Boost your pop game!</p>
+</div>
+</section>
+<!-- Power-Up Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Rainbow Bubble -->
+<div class="bg-white rounded-lg p-5 flex flex-col items-center text-center shadow-lg border-4 border-white candy-shadow hover:scale-105 active:scale-95 transition-transform group cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2">
+<span class="bg-yellow-400 text-on-tertiary-fixed text-[10px] font-black px-2 py-1 rounded-full uppercase shadow-sm">HOT</span>
+</div>
+<div class="w-24 h-24 rounded-full bg-gradient-to-br from-red-400 via-yellow-400 to-blue-400 mb-4 inner-glow relative flex items-center justify-center">
+<div class="absolute inset-0 bubble-gradient rounded-full"></div>
+<span class="material-symbols-outlined text-white text-5xl drop-shadow-lg" data-icon="brightness_7">brightness_7</span>
+</div>
+<h3 class="font-headline-md text-primary mb-1">Rainbow Bubble</h3>
+<p class="font-body-md text-on-surface-variant text-sm mb-4">Matches any color!</p>
+<button class="w-full h-12 bg-secondary text-white font-label-bold rounded-full flex items-center justify-center gap-2 bottom-bevel candy-shadow group-hover:bg-on-secondary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="monetization_on">monetization_on</span>
+                    500
+                </button>
+</div>
+<!-- Fireball -->
+<div class="bg-white rounded-lg p-5 flex flex-col items-center text-center shadow-lg border-4 border-white candy-shadow hover:scale-105 active:scale-95 transition-transform group cursor-pointer relative overflow-hidden">
+<div class="w-24 h-24 rounded-full bg-gradient-to-br from-orange-600 to-yellow-500 mb-4 inner-glow relative flex items-center justify-center">
+<div class="absolute inset-0 bubble-gradient rounded-full"></div>
+<span class="material-symbols-outlined text-white text-5xl drop-shadow-lg" data-icon="local_fire_department" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<h3 class="font-headline-md text-primary mb-1">Fireball</h3>
+<p class="font-body-md text-on-surface-variant text-sm mb-4">Explodes a large area!</p>
+<button class="w-full h-12 bg-secondary text-white font-label-bold rounded-full flex items-center justify-center gap-2 bottom-bevel candy-shadow group-hover:bg-on-secondary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="monetization_on">monetization_on</span>
+                    750
+                </button>
+</div>
+<!-- Extra Moves -->
+<div class="bg-white rounded-lg p-5 flex flex-col items-center text-center shadow-lg border-4 border-white candy-shadow hover:scale-105 active:scale-95 transition-transform group cursor-pointer relative overflow-hidden">
+<div class="w-24 h-24 rounded-full bg-gradient-to-br from-green-400 to-emerald-600 mb-4 inner-glow relative flex items-center justify-center">
+<div class="absolute inset-0 bubble-gradient rounded-full"></div>
+<span class="text-white text-4xl font-black drop-shadow-lg">+5</span>
+</div>
+<h3 class="font-headline-md text-primary mb-1">Extra Moves</h3>
+<p class="font-body-md text-on-surface-variant text-sm mb-4">Get 5 more moves.</p>
+<button class="w-full h-12 bg-secondary text-white font-label-bold rounded-full flex items-center justify-center gap-2 bottom-bevel candy-shadow group-hover:bg-on-secondary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="monetization_on">monetization_on</span>
+                    300
+                </button>
+</div>
+<!-- Aim Guide -->
+<div class="bg-white rounded-lg p-5 flex flex-col items-center text-center shadow-lg border-4 border-white candy-shadow hover:scale-105 active:scale-95 transition-transform group cursor-pointer relative overflow-hidden">
+<div class="w-24 h-24 rounded-full bg-gradient-to-br from-blue-400 to-indigo-600 mb-4 inner-glow relative flex items-center justify-center">
+<div class="absolute inset-0 bubble-gradient rounded-full"></div>
+<span class="material-symbols-outlined text-white text-5xl drop-shadow-lg" data-icon="gesture">gesture</span>
+</div>
+<h3 class="font-headline-md text-primary mb-1">Aim Guide</h3>
+<p class="font-body-md text-on-surface-variant text-sm mb-4">Longer aiming line.</p>
+<button class="w-full h-12 bg-secondary text-white font-label-bold rounded-full flex items-center justify-center gap-2 bottom-bevel candy-shadow group-hover:bg-on-secondary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="monetization_on">monetization_on</span>
+                    200
+                </button>
+</div>
+</div>
+<!-- Bundle Deal -->
+<div class="mt-8 bg-tertiary-container/30 border-4 border-dashed border-tertiary rounded-xl p-6 flex items-center justify-between shadow-inner">
+<div class="flex flex-col">
+<h4 class="font-headline-md text-on-tertiary-fixed mb-1">Mega Pack</h4>
+<p class="text-xs font-bold uppercase tracking-wider text-tertiary">All Power-Ups + 1,000 Coins</p>
+</div>
+<button class="bg-yellow-400 text-on-tertiary-fixed font-black px-6 py-3 rounded-full bottom-bevel candy-shadow hover:scale-105 transition-transform">
+                $4.99
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-4 pb-8 pt-4 bg-white dark:bg-slate-900 border-t-4 border-slate-100 dark:border-slate-800 shadow-[0_-12px_24px_rgba(0,0,0,0.1)] rounded-t-[40px]">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-pink-600 dark:hover:text-pink-300 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[28px]" data-icon="map">map</span>
+<span class="font-['Plus_Jakarta_Sans'] font-extrabold text-[10px] uppercase mt-1">Map</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-pink-500 text-white rounded-full px-6 py-2 shadow-[inset_0_4px_0_rgba(255,255,255,0.4),0_4px_0_rgba(0,0,0,0.2)] -translate-y-2 scale-110">
+<span class="material-symbols-outlined text-[28px]" data-icon="shopping_basket" style="font-variation-settings: 'FILL' 1;">shopping_basket</span>
+<span class="font-['Plus_Jakarta_Sans'] font-extrabold text-[10px] uppercase mt-1">Shop</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-pink-600 dark:hover:text-pink-300 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[28px]" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-['Plus_Jakarta_Sans'] font-extrabold text-[10px] uppercase mt-1">Events</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-pink-600 dark:hover:text-pink-300 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-[28px]" data-icon="emoji_events">emoji_events</span>
+<span class="font-['Plus_Jakarta_Sans'] font-extrabold text-[10px] uppercase mt-1">Rank</span>
+</div>
+</nav>
+</body></html>
